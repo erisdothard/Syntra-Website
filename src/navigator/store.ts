@@ -113,8 +113,14 @@ export function sampleCalls(now: number = Date.now()): LoggedCall[] {
   ]
 }
 
+/** A stored list is used only when it is a non-empty array; anything else (old shape, emptied, corrupted) falls back. */
+function storedList<T>(key: string): T[] | null {
+  const value = read<unknown>(key, null)
+  return Array.isArray(value) && value.length > 0 ? (value as T[]) : null
+}
+
 export function loadReferrals(): Referral[] {
-  return read<Referral[] | null>(KEYS.referrals, null) ?? sampleReferrals()
+  return storedList<Referral>(KEYS.referrals) ?? sampleReferrals()
 }
 
 export function addReferral(r: Referral): void {
@@ -136,7 +142,7 @@ export interface LoggedCall extends AiCall {
 }
 
 export function loadCalls(): LoggedCall[] {
-  return read<LoggedCall[] | null>(KEYS.calls, null) ?? sampleCalls()
+  return storedList<LoggedCall>(KEYS.calls) ?? sampleCalls()
 }
 
 export function logCall(sessionId: string, call: AiCall): void {

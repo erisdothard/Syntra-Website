@@ -5,7 +5,7 @@ import { CLUSTERS, LAST_JOBS, SKILLS } from './data'
 import { BARRIER_NOUN, EDUCATION_LABELS, LANG_NAMES, money } from './i18n'
 import type { CareerItem, GoalPath, Lang, Plan, SupportItem, TrainingItem } from './types'
 import { Icon, IdTag, type S } from './ui'
-import { planAsText, planLead, useScreenHeading, wording, type ExplainState } from './view'
+import { goalNamed, planAsText, planLead, useScreenHeading, wording, type ExplainState } from './view'
 
 /**
  * The plan. Order is fixed by the product (steady things, then jobs, then
@@ -441,10 +441,10 @@ export function PlanView({
           )}
           {goal.status === 'nearest' && goal.cluster && goal.target && (
             <p className="nv-note nv-note-rules">
-              {c.goalNearest(goal.statedText ?? '', CLUSTERS[goal.cluster][lang], goal.target.occupation.title[lang])}
+              {c.goalNearest(goalNamed(goal, lang), CLUSTERS[goal.cluster][lang], goal.target.occupation.title[lang])}
             </p>
           )}
-          {goal.status === 'unknown' && <p className="nv-note nv-note-rules">{c.goalUnknown(goal.statedText ?? '')}</p>}
+          {goal.status === 'unknown' && <p className="nv-note nv-note-rules">{c.goalUnknown(goalNamed(goal, lang))}</p>}
           {goal.target && (
             <>
               <ul className="nv-list nv-jobs nv-goal-card">

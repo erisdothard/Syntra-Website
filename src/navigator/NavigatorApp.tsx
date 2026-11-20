@@ -168,7 +168,8 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
     if (f.mentionsChildren) next.mentionsChildren = true
     const keepChildcare = profile.childcareAsk === 'accepted' && !f.barriers.includes('childcare')
     if (f.barriers.length) fill('barriers', { barriers: keepChildcare ? [...f.barriers, 'childcare'] : f.barriers, barriersAnswered: true })
-    else if (f.noBarriers) fill('barriers', { barriers: [], barriersAnswered: true })
+    // "Nothing is in the way" typed later does not undo a childcare need the person already confirmed.
+    else if (f.noBarriers) fill('barriers', { barriers: keepChildcare ? ['childcare'] : [], barriersAnswered: true })
     if (f.education) fill('education', { education: f.education })
     if (f.lastJob) fill('lastJob', { lastJob: f.lastJob, lastJobText: null })
     if (f.zip && isMecklenburgZip(f.zip)) fill('zip', { zip: f.zip, zipSkipped: false })

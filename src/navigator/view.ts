@@ -160,13 +160,19 @@ export interface PlanLead {
  * The first thing the plan says: the person's goal and the next step toward it.
  * Deterministic, built from the plan the rules returned. No AI wording here.
  */
+/** The person's words for their goal in quotes, or a plain label when none were kept. Never empty quotes. */
+export function goalNamed(goal: { statedText: string | null }, lang: Lang): string {
+  const words = goal.statedText?.trim()
+  return words ? `“${words}”` : COPY[lang].goalUnnamed
+}
+
 export function planLead(plan: Plan, lang: Lang): PlanLead | null {
   const c = COPY[lang]
   const needs = [...new Set(plan.support.map((s) => BARRIER_NOUN[s.partner.service][lang]))]
   const steady = plan.support.length ? c.leadSteady(plan.support.length, joinList(needs, lang)) : null
   const g = plan.goal
   if (g) {
-    if (!g.target) return { label: c.leadGoal, headline: `“${g.statedText ?? ''}”`, next: c.nextUnknown, steady }
+    if (!g.target) return { label: c.leadGoal, headline: goalNamed(g, lang), next: c.nextUnknown, steady }
     const job = g.target.occupation.title[lang]
     const firstTraining = g.steps.find((st) => st.kind === 'training')
     const next =
@@ -175,7 +181,7 @@ export function planLead(plan: Plan, lang: Lang): PlanLead | null {
         : g.steps.some((st) => st.kind === 'coach')
           ? c.nextCoach(job)
           : g.target.next
-    const headline = g.status === 'nearest' && g.statedText ? `“${g.statedText}”` : g.status === 'cluster' && g.cluster ? CLUSTERS[g.cluster][lang] : job
+    const headline = g.status === 'nearest' && g.statedText ? goalNamed(g, lang) : g.status === 'cluster' && g.cluster ? CLUSTERS[g.cluster][lang] : job
     return { label: c.leadGoal, headline, next, steady }
   }
   const top = plan.career[0]
@@ -204,7 +210,7 @@ export function planAsText(plan: Plan, lang: Lang, t: S, explain?: ExplainState)
   if (plan.goal) {
     lines.push('', `== ${c.goalH2} ==`)
     if (plan.goal.target) jobLine(plan.goal.target)
-    else lines.push(c.goalUnknown(plan.goal.statedText ?? ''))
+    else lines.push(c.goalUnknown(goalNamed(plan.goal, lang)))
   }
   lines.push('', `== ${plan.goal ? c.soonerH2 : c.jobsH2} ==`)
   for (const j of plan.career) jobLine(j)

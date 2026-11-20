@@ -222,6 +222,7 @@ export const STRINGS = {
       empty: 'nothing to word',
     },
     session: 'Session',
+    tableOf: (title: string) => `${title}: table, scrolls sideways`,
     skipToContent: 'Skip to content',
   },
   es: {
@@ -444,6 +445,7 @@ export const STRINGS = {
       empty: 'nada que redactar',
     },
     session: 'Sesión',
+    tableOf: (title: string) => `${title}: tabla, se desplaza de lado`,
     skipToContent: 'Saltar al contenido',
   },
 } as const

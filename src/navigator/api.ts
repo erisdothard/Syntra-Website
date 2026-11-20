@@ -44,23 +44,55 @@ export interface ParseOutcome {
   call: AiCall
 }
 
+/** The profile fields exactly as /api/navigator-parse returns them. */
+export interface ModelFields {
+  goal: ParsedFields['goal']
+  target_occupation?: string | null
+  target_cluster?: ParsedFields['targetCluster']
+  target_text?: string | null
+  mentions_children?: boolean
+  barriers: ParsedFields['barriers']
+  no_barriers: boolean
+  education: ParsedFields['education']
+  last_job: ParsedFields['lastJob']
+  zip: string | null
+  household: ParsedFields['household']
+}
+
 interface ParseOk {
   ok: true
   model: string
-  fields: {
-    goal: ParsedFields['goal']
-    target_occupation?: string | null
-    target_cluster?: ParsedFields['targetCluster']
-    target_text?: string | null
-    mentions_children?: boolean
-    barriers: ParsedFields['barriers']
-    no_barriers: boolean
-    education: ParsedFields['education']
-    last_job: ParsedFields['lastJob']
-    zip: string | null
-    household: ParsedFields['household']
-  }
+  fields: ModelFields
   usage: { input_tokens: number; output_tokens: number }
+}
+
+/**
+ * The model's answer joined with the rules' reading of the same scrubbed text.
+ * Pure and deterministic, zero tokens. The model's own answers always win; the
+ * rules fill only what it left empty for the job wanted, the household and
+ * children. When the model returns only the person's words for a job, the same
+ * table lookup the rules use finds its field, so "welder" lands on the same
+ * nearest field whichever path read it.
+ */
+export function mergeModelFields(f: ModelFields, text: string): ParsedFields {
+  const r = keywordParse(text)
+  const modelTarget = !!(f.target_occupation || f.target_cluster || f.target_text)
+  const kids = f.household === 'me_kids' || f.household === 'two_adults_kids'
+  const looked = !f.target_occupation && !f.target_cluster && f.target_text ? matchTarget(f.target_text) : null
+  const occupation = f.target_occupation ?? looked?.occupation ?? null
+  return {
+    goal: f.goal,
+    targetOccupation: modelTarget ? occupation : r.targetOccupation,
+    targetCluster: modelTarget ? f.target_cluster ?? looked?.cluster ?? null : r.targetCluster,
+    targetText: modelTarget ? (occupation ? null : cleanTargetText(f.target_text ?? '')) : r.targetText,
+    barriers: f.barriers,
+    noBarriers: f.no_barriers && f.barriers.length === 0,
+    education: f.education,
+    lastJob: f.last_job,
+    zip: f.zip,
+    household: f.household ?? r.household,
+    mentionsChildren: f.mentions_children === true || kids || r.mentionsChildren,
+  }
 }
 
 /** Privacy scrub first, then the model, then the keyword rules if the model is unavailable. */
@@ -75,30 +107,8 @@ export async function parseFreeText(raw: string, lang: Lang, aiOff: boolean): Pr
 
   const res = await post<ParseOk>('/api/navigator-parse', { text, lang }, 20_000)
   if (!res.ok) return rules(reasonOf(res.reason))
-  const f = res.fields
-  // The rules read the same scrubbed text and fill only what the model left empty for the job wanted,
-  // the household and children. Zero tokens; the model's own answers always win.
-  const r = keywordParse(text)
-  const modelTarget = !!(f.target_occupation || f.target_cluster || f.target_text)
-  const kids = f.household === 'me_kids' || f.household === 'two_adults_kids'
-  // When the model returns only the person's words for a job, the same table lookup the rules use finds its field,
-  // so "welder" lands on the same nearest field whichever path read it.
-  const looked = !f.target_occupation && !f.target_cluster && f.target_text ? matchTarget(f.target_text) : null
-  const occupation = f.target_occupation ?? looked?.occupation ?? null
   return {
-    fields: {
-      goal: f.goal,
-      targetOccupation: modelTarget ? occupation : r.targetOccupation,
-      targetCluster: modelTarget ? f.target_cluster ?? looked?.cluster ?? null : r.targetCluster,
-      targetText: modelTarget ? (occupation ? null : cleanTargetText(f.target_text ?? '')) : r.targetText,
-      barriers: f.barriers,
-      noBarriers: f.no_barriers && f.barriers.length === 0,
-      education: f.education,
-      lastJob: f.last_job,
-      zip: f.zip,
-      household: f.household ?? r.household,
-      mentionsChildren: f.mentions_children === true || kids || r.mentionsChildren,
-    },
+    fields: mergeModelFields(res.fields, text),
     removed,
     call: {
       step: 'parse',

@@ -69,7 +69,7 @@ function Needs({ lang }: { lang: Lang }) {
   return (
     <section aria-labelledby="nv-ops-needs" className="nv-panel nv-ops-needs">
       <h2 id="nv-ops-needs">{c.needsH2}</h2>
-      <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-labelledby="nv-ops-needs">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={STRINGS[lang].tableOf(c.needsH2)}>
         <table className="nv-heat">
           <caption className="sr-only">{c.needsNote}</caption>
           <thead>
@@ -161,7 +161,7 @@ function Queue({ t, lang, referrals }: { t: S; lang: Lang; referrals: Referral[]
           </a>
         </div>
       ) : (
-        <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-labelledby="nv-ops-queue">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffQueue)}>
           <table className="nv-table nv-table-ops">
             <thead>
               <tr>
@@ -308,7 +308,7 @@ function Resources({ t, lang, partners, onSaved }: { t: S; lang: Lang; partners:
         </h2>
         <p className={`nv-state ${stale ? 'is-warn' : 'is-good'}`}>{stale ? c.staleCount(stale) : c.allFresh}</p>
       </div>
-      <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-labelledby="nv-ops-res">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffResources)}>
         <table className="nv-table nv-table-ops">
           <thead>
             <tr>
@@ -341,7 +341,7 @@ function CostLog({ calls, t, lang }: { calls: LoggedCall[]; t: S; lang: Lang }) 
       {calls.length === 0 ? (
         <p className="nv-empty">{t.staffNoCalls}</p>
       ) : (
-        <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-labelledby="nv-ops-log">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffCostLog)}>
           <table className="nv-table nv-table-ops">
             <thead>
               <tr>

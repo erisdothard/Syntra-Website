@@ -46,10 +46,12 @@ export const COPY = {
     goalH2: 'Your goal',
     goalIntro: 'The job you named, what it pays against the sample living wage, and the honest steps from where you are now.',
     goalCluster: (field: string, job: string) => `You named ${field}. The closest job to what you already know in this sample is ${job}.`,
-    goalNearest: (words: string, field: string, job: string) =>
-      `“${words}” is not in this sample data. The nearest field here is ${field}, and the closest job in it is ${job}.`,
-    goalUnknown: (words: string) =>
-      `“${words}” is not in this sample data, and no field here is close to it. A career coach can help you plan that goal. The jobs below use what you already know.`,
+    /** `named` is the person's words in quotes, or goalUnnamed when there are none. */
+    goalUnnamed: 'The job you named',
+    goalNearest: (named: string, field: string, job: string) =>
+      `${named} is not in this sample data. The nearest field here is ${field}, and the closest job in it is ${job}.`,
+    goalUnknown: (named: string) =>
+      `${named} is not in this sample data, and no field here is close to it. A career coach can help you plan that goal. The jobs below use what you already know.`,
     goalTag: 'Your goal',
     nearestTag: 'Nearest in this sample',
     pathH3: 'From where you are now',
@@ -171,10 +173,11 @@ export const COPY = {
     goalH2: 'Su meta',
     goalIntro: 'El trabajo que nombró, lo que paga frente al salario digno de muestra y los pasos reales desde donde está hoy.',
     goalCluster: (field: string, job: string) => `Usted nombró ${field}. El trabajo de esta muestra más cercano a lo que ya sabe es ${job}.`,
-    goalNearest: (words: string, field: string, job: string) =>
-      `“${words}” no está en estos datos de muestra. El área más cercana aquí es ${field}, y el trabajo más cercano en ella es ${job}.`,
-    goalUnknown: (words: string) =>
-      `“${words}” no está en estos datos de muestra, y ningún área de aquí se le acerca. Un asesor de empleo puede ayudarle a planear esa meta. Los trabajos de abajo usan lo que ya sabe.`,
+    goalUnnamed: 'El trabajo que nombró',
+    goalNearest: (named: string, field: string, job: string) =>
+      `${named} no está en estos datos de muestra. El área más cercana aquí es ${field}, y el trabajo más cercano en ella es ${job}.`,
+    goalUnknown: (named: string) =>
+      `${named} no está en estos datos de muestra, y ningún área de aquí se le acerca. Un asesor de empleo puede ayudarle a planear esa meta. Los trabajos de abajo usan lo que ya sabe.`,
     goalTag: 'Su meta',
     nearestTag: 'Lo más cercano en esta muestra',
     pathH3: 'Desde donde está hoy',
