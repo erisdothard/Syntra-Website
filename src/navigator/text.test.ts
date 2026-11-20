@@ -91,6 +91,52 @@ describe('keywordParse: the job the person wants', () => {
   })
 })
 
+describe('keywordParse: the person\'s own words keep their accents and case', () => {
+  it('keeps accents in a Spanish goal that is not in the sample', () => {
+    const f = keywordParse('Quiero ser enfermera práctica')
+    assert.equal(f.targetText, 'enfermera práctica')
+    assert.equal(f.targetCluster, 'healthcare')
+    const g = keywordParse('Me despidieron, quiero ser diseñadora gráfica y vivo en el 28208')
+    assert.equal(g.targetText, 'diseñadora gráfica')
+    assert.equal(g.targetCluster, null)
+    assert.equal(g.zip, '28208')
+  })
+
+  it('keeps accents when the text has extra spaces, capitals or decomposed characters', () => {
+    assert.equal(keywordParse('  QUIERO   SER   Técnica  Óptica ').targetText, 'Técnica Óptica')
+    // "é" typed as e + combining accent (NFD), as some phone keyboards send it
+    assert.equal(keywordParse('Quiero ser alban\u0303il de obra').targetText, 'albañil de obra')
+    assert.equal(keywordParse('I want to be a Pilot').targetText, 'Pilot')
+  })
+
+  it('still matches the table whatever the accents or case', () => {
+    assert.equal(keywordParse('QUIERO ENTRAR A SOPORTE TÉCNICO').targetOccupation, 'OCC-103')
+    assert.equal(keywordParse('quiero entrar a soporte tecnico').targetOccupation, 'OCC-103')
+    assert.equal(cleanTargetText('una diseñadora gráfica, tengo dos hijos'), 'diseñadora gráfica')
+  })
+})
+
+describe('keywordParse: no car means transportation', () => {
+  it('reads the common ways of saying it, in both languages', () => {
+    for (const s of [
+      "I don't have a car",
+      'I don’t have a car',
+      'I do not have a car',
+      'no car',
+      "I don't have a ride to work",
+      'No tengo carro',
+      'no tengo coche',
+      'Estoy sin carro',
+    ]) {
+      assert.deepEqual(keywordParse(s).barriers, ['transportation'], s)
+    }
+  })
+
+  it('does not read a car the person has as a barrier', () => {
+    assert.deepEqual(keywordParse('I have a car and a license').barriers, [])
+  })
+})
+
 describe('keywordParse: children and childcare', () => {
   it('flags children in English and Spanish without adding the childcare barrier', () => {
     for (const s of [LAID_OFF, LAID_OFF_ES, 'sin carro, dos hijos', 'I have 2 kids', 'soy madre soltera', 'my daughter is three', 'tengo un hijo']) {

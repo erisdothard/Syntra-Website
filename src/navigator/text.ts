@@ -7,15 +7,33 @@ import type { Barrier, ClusterId, Education, Goal, Household, LastJob } from './
  * the AI when it is off or fails. No model is involved in any of it.
  */
 
+/** Single spaces, trimmed, accents composed. Keeps case and accents: this is the text shown back to the person. */
+function tidy(text: string): string {
+  return text.normalize('NFC').replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * Lower case and accents removed, one character in for one character out, so an
+ * index into the folded text is the same index into the text it came from.
+ * Matching runs on the folded text; anything shown back is sliced from the original.
+ */
+function fold(text: string): string {
+  let out = ''
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === '’') {
+      out += "'"
+      continue
+    }
+    const base = ch.normalize('NFD')[0].toLowerCase()
+    out += base.length === 1 ? base : ch
+  }
+  return out
+}
+
 /** Lower-case, accents removed, single spaces: "Matarme" and "matarme" match alike. */
 export function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[’']/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
+  return fold(tidy(text))
 }
 
 /**
@@ -223,24 +241,32 @@ interface GoalRead {
   rest: string
 }
 
-/** Finds the job or field the person says they want. Deterministic; runs on normalized text. */
-function readTarget(t: string): GoalRead {
+/**
+ * Finds the job or field the person says they want. Deterministic.
+ * `t` is the folded text used for matching and `shown` is the same text with its
+ * case and accents, index for index, so the words kept for display are the
+ * person's own ("enfermera práctica", not "enfermera practica").
+ */
+function readTarget(t: string, shown: string): GoalRead {
   let rest = t
   let found: Omit<GoalRead, 'rest'> | null = null
   let fallbackText: string | null = null
   for (const [re, strong] of [[DESIRE_STRONG, true], [DESIRE_WEAK, false]] as const) {
     for (const m of t.matchAll(re)) {
-      const after = t.slice(m.index + m[0].length)
+      const start = m.index + m[0].length
+      const after = t.slice(start)
       const end = after.search(PHRASE_END)
-      const phrase = (end === -1 ? after : after.slice(0, end)).trim()
+      const stop = end === -1 ? t.length : start + end
+      const phrase = t.slice(start, stop).trim()
       if (!phrase) continue
+      const phraseShown = shown.slice(start, stop)
       const match = matchTarget(phrase)
       if (!match && (!strong || NOT_A_JOB.test(phrase))) continue
       rest = rest.replace(m[0] + phrase, ' ')
       if (match && !found) {
-        found = { occupation: match.occupation, cluster: match.cluster, text: match.outside ? cleanTargetText(phrase) : null }
+        found = { occupation: match.occupation, cluster: match.cluster, text: match.outside ? cleanTargetText(phraseShown) : null }
       } else if (!match && !fallbackText) {
-        fallbackText = cleanTargetText(phrase)
+        fallbackText = cleanTargetText(phraseShown)
       }
     }
   }
@@ -252,7 +278,8 @@ const KIDS =
 
 /** The keyword parser: the fallback when the AI is off or fails. Deterministic. */
 export function keywordParse(raw: string): ParsedFields {
-  const t = normalize(raw)
+  const shown = tidy(raw)
+  const t = fold(shown)
 
   let goal: Goal | null = null
   if (has(t, /\b(better|higher|more) (job|pay|paying|money|wage)|\bpromot|\bmejor (trabajo|empleo|sueldo|pago)|\bganar mas\b/)) goal = 'better_job'
@@ -260,13 +287,13 @@ export function keywordParse(raw: string): ParsedFields {
   else if (has(t, /\b(need|find|get|looking for|want) (a )?(job|work)\b|\blaid off\b|\blost my job\b|\bunemployed\b|\bbusco (trabajo|empleo)|\bnecesito (trabajo|empleo)|\bme despidieron|\bperdi mi (trabajo|empleo)|\bsin (trabajo|empleo)/)) goal = 'find_job'
   else if (has(t, /\bnot sure\b|\bno se\b/)) goal = 'not_sure'
 
-  const target = readTarget(t)
+  const target = readTarget(t, shown)
   /** Everything except the "I want to ..." clauses: where the job they HAD is read from. */
   const past = target.rest
 
   const barriers: Barrier[] = []
   if (has(t, /\bchild ?care|\bdaycare|\bday care|\bbabysit|\b(someone|nobody|no one) to (watch|care for|look after)|\bwatch my (kids|children|son|daughter|baby)|\bguarderia|\bcuidado de (los )?ninos|\bquien (me )?cuide|\bnadie que cuide/)) barriers.push('childcare')
-  if (has(t, /\bride\b|\brides\b|\bbus\b|\btransport|\btransit|\bno car\b|\bcar (broke|is broken|repair)|\bget to work\b|\bcarro\b|\bcoche\b|\btransporte|\bautobus|\braite\b/)) barriers.push('transportation')
+  if (has(t, /\bride\b|\brides\b|\bbus\b|\btransport|\btransit|\bno car\b|\b(don'?t|do not|doesn'?t|does not) have (a |my own |any )?(car|ride|vehicle)\b|\bwithout a (car|ride|vehicle)\b|\b(no tengo|sin) (carro|coche|auto|vehiculo|como llegar)\b|\bcar (broke|is broken|repair)|\bget to work\b|\bcarro\b|\bcoche\b|\btransporte|\bautobus|\braite\b/)) barriers.push('transportation')
   if (has(t, /\brent\b|\bevict|\bhousing|\bapartment|\blandlord|\bhomeless|\brenta\b|\balquiler|\bvivienda|\bdesalojo|\bcasero\b|\bdueno\b/)) barriers.push('housing')
   if (has(t, /\butilit|\b(power|light|electric|water|gas) bill|\belectricity|\bshut ?off|\bfactura|\bluz\b|\bagua\b|\bcorte de/)) barriers.push('utilities')
   const noBarriers = barriers.length === 0 && has(t, /\bnothing (is )?in (the|my) way\b|\bno (barriers|problems)\b|\bnada me lo impide\b/)
