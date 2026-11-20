@@ -51,14 +51,10 @@ export function Shell({
       <a href="#nv-main" className="nv-skip">
         {t.skipToContent}
       </a>
-      <p className="nv-banner" role="note">
-        {t.sampleBanner}
-      </p>
-      {staff && (
-        <p className="nv-banner nv-banner-staff" role="note">
-          {t.staffBanner}
-        </p>
-      )}
+      <aside aria-label={t.noticeLabel}>
+        <p className="nv-banner">{t.sampleBanner}</p>
+        {staff && <p className="nv-banner nv-banner-staff">{t.staffBanner}</p>}
+      </aside>
       <header className="nv-header">
         <div className="nv-wrap nv-header-row">
           <a href={staff ? '/demo/navigator?view=staff' : '/demo/navigator'} className="nv-brand">
@@ -90,6 +86,10 @@ export function Shell({
             </button>
           </div>
         </div>
+        <p className="nv-ai-strip">
+          <Icon name="info" size={14} />
+          <span>{t.aiNoticeShort}</span>
+        </p>
       </header>
       <main id="nv-main" className="nv-wrap flex-1 pb-16 pt-6 lg:pt-10" tabIndex={-1}>
         {children}
@@ -106,7 +106,7 @@ export function Shell({
 }
 
 export function SampleTag({ t }: { t: S }) {
-  return <span className="nv-tag">{t.sampleLabel}</span>
+  return <span className="nv-tag nv-tag-sample">{t.staffSampleRow}</span>
 }
 
 export function IdTag({ id, t }: { id: string; t: S }) {
