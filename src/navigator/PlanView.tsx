@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { MODELS } from './config'
 import { COPY } from './copy'
-import { SKILLS } from './data'
-import { BARRIER_NOUN, LANG_NAMES, money } from './i18n'
-import type { CareerItem, Lang, Plan, SupportItem, TrainingItem } from './types'
+import { CLUSTERS, LAST_JOBS, SKILLS } from './data'
+import { BARRIER_NOUN, EDUCATION_LABELS, LANG_NAMES, money } from './i18n'
+import type { CareerItem, GoalPath, Lang, Plan, SupportItem, TrainingItem } from './types'
 import { Icon, IdTag, type S } from './ui'
-import { planAsText, useScreenHeading, wording, type ExplainState } from './view'
+import { planAsText, planLead, useScreenHeading, wording, type ExplainState } from './view'
 
 /**
  * The plan. Order is fixed by the product (steady things, then jobs, then
@@ -19,7 +19,7 @@ function Wording({ t, why, next, ai, loading }: { t: S; why: string; next: strin
       <p>
         <span className="sr-only">{t.why}: </span>
         {why}
-        {ai && <span className="sr-only"> (AI)</span>}
+        {ai && <span className="sr-only">{t.aiWorded}</span>}
       </p>
       <p className="nv-wording-next">
         <Icon name="arrow" size={16} />
@@ -43,6 +43,7 @@ function SupportRow({ t, lang, item, explain, onSend }: { t: S; lang: Lang; item
           <h3>{p.name}</h3>
           <span className="nv-pill">{BARRIER_NOUN[p.service][lang]}</span>
           <IdTag id={p.id} t={t} />
+          {!item.langMatch && <span className="nv-tag nv-tag-warn nv-tag-wrap">{t.langOnly(p.languages.map((l) => (lang === 'es' ? LANG_NAMES[l][lang].toLowerCase() : LANG_NAMES[l][lang])).join(', '))}</span>}
         </div>
         <Wording t={t} {...w} loading={explain?.status === 'loading'} />
       </div>
@@ -69,6 +70,7 @@ function JobRow({
   item,
   scale,
   first,
+  tag,
   explain,
 }: {
   t: S
@@ -76,6 +78,8 @@ function JobRow({
   item: CareerItem
   scale: number
   first: boolean
+  /** "Your goal", "Nearest in this sample" or "Entry role toward your goal". */
+  tag?: { label: string; goal: boolean }
   explain?: ExplainState
 }) {
   const c = COPY[lang]
@@ -83,10 +87,14 @@ function JobRow({
   const meets = item.wageGap >= 0
   const w = wording(item, explain)
   const pct = (n: number) => `${Math.min(100, (n / scale) * 100).toFixed(2)}%`
+  // The label hangs off whichever side of the marker has room, so it never runs past the card edge.
+  const livingAt = (item.livingWage / scale) * 100
+  const side = livingAt > 60 ? 'end' : livingAt < 30 ? 'start' : 'mid'
   return (
-    <li className="nv-job">
+    <li className="nv-job" data-goal={tag?.goal ?? false}>
       <div className="nv-job-row">
         <div className="nv-job-name">
+          {tag && <p className={`nv-tag ${tag.goal ? 'nv-tag-goal' : 'nv-tag-id'} nv-tag-wrap`}>{tag.label}</p>}
           <h3>{o.title[lang]}</h3>
           <p className="nv-small nv-muted">
             {o.cluster[lang]} · {c.demand[o.demand - 1]}
@@ -97,7 +105,7 @@ function JobRow({
             <span className={`nv-bar-fill ${meets ? 'is-good' : 'is-short'}`} style={{ width: pct(o.sampleMedianWage) }} />
             <span className="nv-living" style={{ left: pct(item.livingWage) }}>
               {first && (
-                <span className="nv-living-label">
+                <span className="nv-living-label" data-side={side}>
                   {c.livingLine} {money(item.livingWage, lang)}
                 </span>
               )}
@@ -160,7 +168,7 @@ function TrainingRow({ t, lang, item, plan, explain }: { t: S; lang: Lang; item:
   const p = item.program
   const w = wording(item, explain)
   const opens = item.forOccupations
-    .map((id) => plan.career.find((x) => x.id === id || x.occupation.id === id)?.occupation.title[lang])
+    .map((id) => [...(plan.goal?.target ? [plan.goal.target] : []), ...plan.career].find((x) => x.id === id)?.occupation.title[lang])
     .filter((x): x is string => !!x)
   return (
     <li className="nv-train">
@@ -200,11 +208,90 @@ function TrainingRow({ t, lang, item, plan, explain }: { t: S; lang: Lang; item:
   )
 }
 
+function joinWords(items: string[], lang: Lang): string {
+  if (items.length <= 1) return items.join('')
+  return `${items.slice(0, -1).join(', ')}${lang === 'es' ? ' y ' : ' and '}${items[items.length - 1]}`
+}
+
+/** The bridge from where the person is now to the job they named: every line comes from the rules, none from AI. */
+function GoalSteps({ t, lang, goal, target }: { t: S; lang: Lang; goal: GoalPath; target: CareerItem }) {
+  const c = COPY[lang]
+  const job = target.occupation.title[lang]
+  const skills = (ids: CareerItem['haveSkills']) => joinWords(ids.slice(0, 3).map((id) => SKILLS[id][lang].toLowerCase()), lang)
+  const gap = target.wageGap >= 0 ? c.gapOver(money(target.wageGap, lang)) : c.gapUnder(money(-target.wageGap, lang))
+  return (
+    <div className="nv-path-wrap">
+      <h3 id="nv-path">{c.pathH3}</h3>
+      <ol className="nv-path" aria-labelledby="nv-path">
+        {goal.steps.map((st, i) => {
+          switch (st.kind) {
+            case 'now': {
+              const label = LAST_JOBS.find((j) => j.id === st.lastJob)?.label[lang] ?? ''
+              return (
+                <li key={i} className="nv-path-step">
+                  <p className="nv-path-kind">{c.stepNow}</p>
+                  <p>{st.lastJob === 'none' ? c.nowFirst : st.carried.length ? c.nowWith(label, skills(st.carried)) : c.nowWithout(label)}</p>
+                </li>
+              )
+            }
+            case 'training':
+              return (
+                <li key={i} className="nv-path-step">
+                  <p className="nv-path-kind">{c.stepTraining}</p>
+                  <p className="nv-path-title">
+                    {st.program.title[lang]} <IdTag id={st.program.id} t={t} />
+                  </p>
+                  <p>
+                    {st.closes.length ? c.trainingStep(skills(st.closes)) : c.trainingStepGrant} {t.cost[st.program.cost]} ·{' '}
+                    {t.schedule[st.program.schedule]}.{!st.langMatch && lang === 'es' ? ` ${c.trainingEnglishOnly}` : ''}
+                  </p>
+                </li>
+              )
+            case 'credential':
+              return (
+                <li key={i} className="nv-path-step">
+                  <p className="nv-path-kind">{c.stepCredential}</p>
+                  <p>{c.credentialStep(job, EDUCATION_LABELS[st.education][lang].toLowerCase(), st.program.title[lang])}</p>
+                </li>
+              )
+            case 'entry':
+              return (
+                <li key={i} className="nv-path-step">
+                  <p className="nv-path-kind">{c.stepEntry}</p>
+                  <p className="nv-path-title">
+                    {st.occupation.title[lang]} <IdTag id={st.occupation.id} t={t} />
+                  </p>
+                  <p>{c.entryStep(money(st.occupation.sampleMedianWage, lang), skills(st.shared), job, st.overlapPct)}</p>
+                </li>
+              )
+            case 'coach':
+              return (
+                <li key={i} className="nv-path-step">
+                  <p className="nv-path-kind">{c.stepCoach}</p>
+                  <p>{c.coachStep}</p>
+                </li>
+              )
+          }
+        })}
+        <li className="nv-path-step is-goal">
+          <p className="nv-path-kind">{c.stepGoal}</p>
+          <p className="nv-path-title">
+            {job} <IdTag id={target.id} t={t} />
+          </p>
+          <p>{c.goalStep(money(target.occupation.sampleMedianWage, lang), gap)}</p>
+        </li>
+      </ol>
+    </div>
+  )
+}
+
 export function PlanView({
   t,
   lang,
   plan,
   explain,
+  askChildcare,
+  onChildcare,
   onSend,
   onStartOver,
   onEdit,
@@ -213,6 +300,9 @@ export function PlanView({
   lang: Lang
   plan: Plan
   explain?: ExplainState
+  /** true while "you mentioned children" has not been answered: the plan offers childcare, it never assumes it. */
+  askChildcare: boolean
+  onChildcare: () => void
   onSend: (partnerId: string | null) => void
   onStartOver: () => void
   onEdit: () => void
@@ -222,8 +312,13 @@ export function PlanView({
   const [toast, setToast] = useState<string | null>(null)
   const explainCall = explain?.status === 'done' ? explain.outcome.call : null
   const aiCount = explain?.status === 'done' ? Object.keys(explain.outcome.items).length : 0
-  const meets = plan.career.filter((x) => x.wageGap >= 0).length
-  const scale = Math.max(plan.livingWage, ...plan.career.map((x) => x.occupation.sampleMedianWage)) * 1.12
+  const jobs = [...(plan.goal?.target ? [plan.goal.target] : []), ...plan.career]
+  const meets = jobs.filter((x) => x.wageGap >= 0).length
+  const scale = Math.max(plan.livingWage, ...jobs.map((x) => x.occupation.sampleMedianWage)) * 1.12
+  const lead = planLead(plan, lang)
+  const goal = plan.goal
+  const entryId = goal?.steps.find((st) => st.kind === 'entry')?.occupation.id
+  const partNo = { steady: 1, goal: 2, jobs: goal ? 3 : 2, training: goal ? 4 : 3 }
 
   const copy = async () => {
     const text = planAsText(plan, lang, t, explain)
@@ -247,23 +342,19 @@ export function PlanView({
           <h1 id="nv-h1" ref={h} tabIndex={-1}>
             {t.planH1}
           </h1>
-          <p className="nv-plan-summary">
-            <span>
-              <strong>{plan.support.length}</strong>
-              {c.sumSupport(plan.support.length)}
-            </span>
-            <span>
-              <strong>{meets}</strong>
-              {c.sumJobs(plan.career.length)}
-            </span>
-            <span>
-              <strong>
-                {money(plan.livingWage, lang)}
-                {c.perHr}
-              </strong>
-              {c.sumLiving}
-            </span>
-          </p>
+          {lead && (
+            <div className="nv-lead">
+              <p className="nv-lead-goal">
+                <span className="nv-lead-label">{lead.label}</span>
+                <strong>{lead.headline}</strong>
+              </p>
+              <p className="nv-lead-next">
+                <span className="nv-lead-label">{c.leadNext}</span>
+                <span>{lead.next}</span>
+              </p>
+              {lead.steady && <p className="nv-lead-steady">{lead.steady}</p>}
+            </div>
+          )}
           <p className="nv-status" aria-live="polite">
             {explain?.status === 'loading' ? (
               <>
@@ -301,7 +392,7 @@ export function PlanView({
       <section aria-labelledby="nv-steady" className="nv-part">
         <div className="nv-part-head">
           <span className="nv-step-n" aria-hidden>
-            1
+            {partNo.steady}
           </span>
           <div>
             <h2 id="nv-steady">{t.steadyH2}</h2>
@@ -321,29 +412,89 @@ export function PlanView({
             {t.steadyGap(BARRIER_NOUN[g][lang])}
           </p>
         ))}
+        {askChildcare && (
+          <div className="nv-suggest nv-noprint">
+            <p>{t.kidsPlanNote}</p>
+            <div className="nv-suggest-actions">
+              <button type="button" className="nv-btn nv-btn-primary nv-btn-small" onClick={onChildcare}>
+                <Icon name="check" size={16} />
+                {t.kidsPlanAdd}
+              </button>
+            </div>
+          </div>
+        )}
       </section>
+
+      {goal && (
+        <section aria-labelledby="nv-goal" className="nv-part">
+          <div className="nv-part-head">
+            <span className="nv-step-n" aria-hidden>
+              {partNo.goal}
+            </span>
+            <div>
+              <h2 id="nv-goal">{c.goalH2}</h2>
+              <p className="nv-muted">{c.goalIntro}</p>
+            </div>
+          </div>
+          {goal.status === 'cluster' && goal.cluster && goal.target && (
+            <p className="nv-note">{c.goalCluster(CLUSTERS[goal.cluster][lang], goal.target.occupation.title[lang])}</p>
+          )}
+          {goal.status === 'nearest' && goal.cluster && goal.target && (
+            <p className="nv-note nv-note-rules">
+              {c.goalNearest(goal.statedText ?? '', CLUSTERS[goal.cluster][lang], goal.target.occupation.title[lang])}
+            </p>
+          )}
+          {goal.status === 'unknown' && <p className="nv-note nv-note-rules">{c.goalUnknown(goal.statedText ?? '')}</p>}
+          {goal.target && (
+            <>
+              <ul className="nv-list nv-jobs nv-goal-card">
+                <JobRow
+                  t={t}
+                  lang={lang}
+                  item={goal.target}
+                  scale={scale}
+                  first
+                  tag={{ label: goal.status === 'nearest' ? c.nearestTag : c.goalTag, goal: true }}
+                  explain={explain}
+                />
+              </ul>
+              <GoalSteps t={t} lang={lang} goal={goal} target={goal.target} />
+            </>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby="nv-career" className="nv-part">
         <div className="nv-part-head">
           <span className="nv-step-n" aria-hidden>
-            2
+            {partNo.jobs}
           </span>
           <div>
-            <h2 id="nv-career">{c.jobsH2}</h2>
-            <p className="nv-muted">{c.jobsIntro}</p>
+            <h2 id="nv-career">{goal ? c.soonerH2 : c.jobsH2}</h2>
+            <p className="nv-muted">{goal ? c.soonerIntro : c.jobsIntro}</p>
           </div>
         </div>
         <ul className="nv-list nv-jobs">
           {plan.career.map((x, i) => (
-            <JobRow key={x.id} t={t} lang={lang} item={x} scale={scale} first={i === 0} explain={explain} />
+            <JobRow
+              key={x.id}
+              t={t}
+              lang={lang}
+              item={x}
+              scale={scale}
+              first={i === 0}
+              tag={x.id === entryId ? { label: c.towardGoal, goal: false } : undefined}
+              explain={explain}
+            />
           ))}
         </ul>
+        <p className="nv-living-note">{c.livingNote(meets, jobs.length, money(plan.livingWage, lang))}</p>
       </section>
 
       <section aria-labelledby="nv-training" className="nv-part">
         <div className="nv-part-head">
           <span className="nv-step-n" aria-hidden>
-            3
+            {partNo.training}
           </span>
           <div>
             <h2 id="nv-training">{c.trainingH2}</h2>

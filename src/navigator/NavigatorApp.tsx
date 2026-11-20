@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './navigator.css'
 import { explainPlan, parseFreeText } from './api'
-import { buildPlan, emptyProfile, isMecklenburgZip } from './engine'
+import { buildPlan, childcareSuggested, emptyProfile, isMecklenburgZip } from './engine'
 import { Heard } from './Heard'
 import { STRINGS } from './i18n'
 import { Chat, type TextResult } from './Chat'
@@ -15,6 +15,10 @@ import { addReferral, loadLang, loadPartners, logCall, newReferralCode, newSessi
 import { isCrisis } from './text'
 import type { AiCall, Lang, Profile, Referral } from './types'
 import { Shell } from './ui'
+
+/** Same value as --nv-bg in navigator.css. */
+const PAGE_BG = '#f6f7f8'
+const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap'
 
 type Screen = 'welcome' | 'chat' | 'question' | 'heard' | 'plan' | 'consent' | 'sent' | 'crisis' | 'talk'
 
@@ -48,8 +52,16 @@ export default function NavigatorApp() {
 
   useEffect(() => {
     document.body.classList.add('nv-body')
-    document.documentElement.style.background = '#f5f6f2'
-    return () => document.body.classList.remove('nv-body')
+    document.documentElement.style.background = PAGE_BG
+    // The navigator's own text face, loaded only on this route (the rest of the site never requests it).
+    const font = document.createElement('link')
+    font.rel = 'stylesheet'
+    font.href = FONT_HREF
+    document.head.appendChild(font)
+    return () => {
+      document.body.classList.remove('nv-body')
+      font.remove()
+    }
   }, [])
   useEffect(() => {
     document.documentElement.lang = lang
@@ -144,7 +156,18 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
       filled.push(q)
     }
     if (f.goal) fill('goal', { goal: f.goal })
-    if (f.barriers.length) fill('barriers', { barriers: f.barriers, barriersAnswered: true })
+    if (f.targetOccupation || f.targetCluster || f.targetText) {
+      fill('target', {
+        targetOccupation: f.targetOccupation,
+        targetCluster: f.targetCluster,
+        targetText: f.targetOccupation ? null : f.targetText,
+        targetAnswered: true,
+      })
+    }
+    // Children in the person's words open a childcare question; they never add the barrier by themselves.
+    if (f.mentionsChildren) next.mentionsChildren = true
+    const keepChildcare = profile.childcareAsk === 'accepted' && !f.barriers.includes('childcare')
+    if (f.barriers.length) fill('barriers', { barriers: keepChildcare ? [...f.barriers, 'childcare'] : f.barriers, barriersAnswered: true })
     else if (f.noBarriers) fill('barriers', { barriers: [], barriersAnswered: true })
     if (f.education) fill('education', { education: f.education })
     if (f.lastJob) fill('lastJob', { lastJob: f.lastJob, lastJobText: null })
@@ -156,7 +179,7 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
       removed: [...new Set([...(prev?.removed ?? []), ...outcome.removed])],
       fromText: [...new Set([...(prev?.fromText ?? []).filter((q) => !filled.includes(q)), ...filled])],
     }))
-    return { crisis: false, filled, call: outcome.call, removed: outcome.removed }
+    return { crisis: false, filled, call: outcome.call, removed: outcome.removed, askChildcare: childcareSuggested(next), profile: next }
   }
 
   /** A tapped quick reply in the chat. */
@@ -180,6 +203,21 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
     }
     if (qIndex + 1 < queue.length) setQIndex(qIndex + 1)
     else setScreen('heard')
+  }
+
+  /** The person's answer to "you mentioned children: add childcare?". Only a yes adds the barrier. */
+  const answerChildcare = (accept: boolean) => {
+    setProfile((p) => ({
+      ...p,
+      childcareAsk: accept ? 'accepted' : 'declined',
+      barriers: accept && !p.barriers.includes('childcare') ? [...p.barriers, 'childcare'] : p.barriers,
+      barriersAnswered: accept ? true : p.barriersAnswered,
+    }))
+    if (accept) {
+      // The plan changes, so its wording is asked for again.
+      setExplain({})
+      inFlight.current.clear()
+    }
   }
 
   const back = () => {
@@ -261,6 +299,7 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
           profile={profile}
           order={QUESTION_ORDER}
           parse={parse}
+          onChildcare={answerChildcare}
           onChange={(q) => {
             setEditing(true)
             setQueue([q])
@@ -283,6 +322,8 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
           lang={lang}
           plan={plan}
           explain={explain[lang]}
+          askChildcare={childcareSuggested(profile)}
+          onChildcare={() => answerChildcare(true)}
           onSend={(partnerId) => {
             const p = partnerId ? partners.find((x) => x.id === partnerId) : undefined
             openConsent(
@@ -317,6 +358,7 @@ function Navigator({ t, lang, onLang }: { t: (typeof STRINGS)[Lang]; lang: Lang;
               shared: rows,
               contact,
               status: 'new',
+              needs: profile.barriers,
             }
             addReferral(r)
             setReferral(r)

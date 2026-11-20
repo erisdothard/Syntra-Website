@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MODELS } from './config'
 import { COPY } from './copy'
-import { LAST_JOBS } from './data'
+import { CLUSTER_ORDER, CLUSTERS, LAST_JOBS } from './data'
 import { isMecklenburgZip } from './engine'
 import { BARRIER_LABELS, EDUCATION_LABELS, GOAL_LABELS, HOUSEHOLD_LABELS } from './i18n'
 import type { Removed } from './text'
 import type { AiCall, Barrier, Education, Goal, Household, Lang, Profile } from './types'
 import { Icon, type S } from './ui'
-import { fieldLabel, profileValue, QUESTION_ORDER, useScreenHeading, type QuestionKey } from './view'
+import { answered, fieldLabel, profileValue, QUESTION_ORDER, useScreenHeading, type QuestionKey } from './view'
 
 /**
  * Conversational intake. One thread: the navigator asks, the person types in their
@@ -16,12 +16,14 @@ import { fieldLabel, profileValue, QUESTION_ORDER, useScreenHeading, type Questi
  * back what it understood and only asks for what is still missing.
  */
 
-export type TextResult = { crisis: true } | { crisis: false; filled: QuestionKey[]; call: AiCall; removed: Removed[] }
+export type TextResult =
+  | { crisis: true }
+  | { crisis: false; filled: QuestionKey[]; call: AiCall; removed: Removed[]; askChildcare: boolean; profile: Profile }
 
 type Msg =
   | { id: number; kind: 'hello' }
   | { id: number; kind: 'me'; text: string }
-  | { id: number; kind: 'got'; filled: QuestionKey[]; call: AiCall; removed: Removed[] }
+  | { id: number; kind: 'got'; filled: QuestionKey[]; call: AiCall; removed: Removed[]; askChildcare: boolean }
   | { id: number; kind: 'none' }
   | { id: number; kind: 'zipbad' }
   | { id: number; kind: 'ask'; q: QuestionKey }
@@ -29,28 +31,21 @@ type Msg =
 
 type NoId = Msg extends infer M ? (M extends Msg ? Omit<M, 'id'> : never) : never
 
-export function answered(q: QuestionKey, p: Profile): boolean {
-  switch (q) {
-    case 'goal':
-      return p.goal !== null
-    case 'barriers':
-      return p.barriersAnswered
-    case 'education':
-      return p.education !== null
-    case 'lastJob':
-      return p.lastJob !== null
-    case 'zip':
-      return p.zip !== null || p.zipSkipped
-    case 'household':
-      return p.household !== null
-  }
-}
-
 function askText(q: QuestionKey, t: S): string {
-  return { goal: t.qGoal, barriers: t.qBarriers, education: t.qEducation, lastJob: t.qLastJob, zip: t.qZip, household: t.qHousehold }[q]
+  return { goal: t.qGoal, target: t.qTarget, barriers: t.qBarriers, education: t.qEducation, lastJob: t.qLastJob, zip: t.qZip, household: t.qHousehold }[q]
 }
 
 let nextId = 1
+
+/** The thread with the next missing question asked once, or the closing message when nothing is missing. */
+function withNextAsk(cur: Msg[], p: Profile): Msg[] {
+  const next = QUESTION_ORDER.find((q) => !answered(q, p)) ?? null
+  const lastAsk = [...cur].reverse().find((m) => m.kind === 'ask' || m.kind === 'hello' || m.kind === 'done')
+  if (next === null) return lastAsk?.kind === 'done' ? cur : [...cur, { id: nextId++, kind: 'done' }]
+  if (lastAsk?.kind === 'hello' && next === 'goal') return cur
+  if (lastAsk?.kind === 'ask' && lastAsk.q === next) return cur
+  return [...cur, { id: nextId++, kind: 'ask', q: next }]
+}
 
 export function Chat({
   t,
@@ -71,26 +66,16 @@ export function Chat({
 }) {
   const c = COPY[lang]
   const h = useScreenHeading<HTMLHeadingElement>('chat')
-  const [msgs, setMsgs] = useState<Msg[]>(() => [{ id: nextId++, kind: 'hello' }])
+  const [msgs, setMsgs] = useState<Msg[]>(() => withNextAsk([{ id: nextId++, kind: 'hello' }], profile))
   const [text, setText] = useState('')
   const [picked, setPicked] = useState<Barrier[]>([])
   const endRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
-  const push = (m: NoId) => setMsgs((cur) => [...cur, { ...m, id: nextId++ } as Msg])
+  /** Adds what was just said, then asks the next missing question once, or closes the intake. */
+  const say = (added: NoId[], after: Profile) =>
+    setMsgs((cur) => withNextAsk([...cur, ...added.map((m) => ({ ...m, id: nextId++ }) as Msg)], after))
 
   const pending = QUESTION_ORDER.find((q) => !answered(q, profile)) ?? null
-
-  // After every answer, ask the next missing question once, or close the intake.
-  useEffect(() => {
-    if (busy) return
-    setMsgs((cur) => {
-      const lastAsk = [...cur].reverse().find((m) => m.kind === 'ask' || m.kind === 'hello' || m.kind === 'done')
-      if (pending === null) return lastAsk?.kind === 'done' ? cur : [...cur, { id: nextId++, kind: 'done' }]
-      if (lastAsk?.kind === 'hello' && pending === 'goal') return cur
-      if (lastAsk?.kind === 'ask' && lastAsk.q === pending) return cur
-      return [...cur, { id: nextId++, kind: 'ask', q: pending }]
-    })
-  }, [pending, busy])
 
   // Keyboard and screen-reader users land in the message box, ready to answer.
   useEffect(() => {
@@ -102,7 +87,7 @@ export function Chat({
   }, [msgs, busy])
 
   const tap = (label: string, patch: Partial<Profile>) => {
-    push({ kind: 'me', text: label })
+    say([{ kind: 'me', text: label }], { ...profile, ...patch })
     onAnswer(patch)
   }
 
@@ -110,16 +95,19 @@ export function Chat({
     const said = text.trim()
     if (!said || busy) return
     setText('')
-    push({ kind: 'me', text: said })
     // A bare 5-digit ZIP is read by rules, never sent to the model.
     if (/^\d{5}$/.test(said)) {
-      if (isMecklenburgZip(said)) onAnswer({ zip: said, zipSkipped: false })
-      else push({ kind: 'zipbad' })
+      if (isMecklenburgZip(said)) tap(said, { zip: said, zipSkipped: false })
+      else say([{ kind: 'me', text: said }, { kind: 'zipbad' }], profile)
       return
     }
+    say([{ kind: 'me', text: said }], profile)
     const r = await onText(said)
     if (r.crisis) return
-    push(r.filled.length ? { kind: 'got', filled: r.filled, call: r.call, removed: r.removed } : { kind: 'none' })
+    say(
+      [r.filled.length ? { kind: 'got', filled: r.filled, call: r.call, removed: r.removed, askChildcare: r.askChildcare } : { kind: 'none' }],
+      r.profile,
+    )
   }
 
   const removedLabel: Record<Removed, string> = { name: t.removedName, phone: t.removedPhone, email: t.removedEmail, id: t.removedId }
@@ -135,6 +123,17 @@ export function Chat({
     switch (q) {
       case 'goal':
         return (Object.keys(GOAL_LABELS) as Goal[]).map((g) => chip(g, GOAL_LABELS[g][lang], () => tap(GOAL_LABELS[g][lang], { goal: g })))
+      case 'target':
+        return [
+          ...CLUSTER_ORDER.map((id) =>
+            chip(id, CLUSTERS[id][lang], () =>
+              tap(CLUSTERS[id][lang], { targetCluster: id, targetOccupation: null, targetText: null, targetAnswered: true }),
+            ),
+          ),
+          chip('none', t.targetNone, () =>
+            tap(t.targetNone, { targetCluster: null, targetOccupation: null, targetText: null, targetAnswered: true }),
+          ),
+        ]
       case 'barriers':
         return [
           ...(Object.keys(BARRIER_LABELS) as Barrier[]).map((b) =>
@@ -207,6 +206,7 @@ export function Chat({
                       </div>
                     ))}
                   </dl>
+                  {m.askChildcare && <p>{c.chatKids}</p>}
                   <p className="nv-got-meta">
                     <span className={`nv-src ${m.call.path === 'model' ? 'nv-src-ai' : 'nv-src-rules'}`}>
                       {m.call.path === 'model' ? c.readBy(MODELS.parse.label) : c.readByRulesShort}

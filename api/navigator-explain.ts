@@ -28,9 +28,10 @@ import { z } from 'zod'
  */
 
 const MODEL = 'claude-sonnet-5-5'
-const MAX_TOKENS = 3000
-const MAX_BODY_BYTES = 12 * 1024
-const MAX_RECORDS = 10
+/** A plan can hold up to eight supports, the goal job, three sooner jobs and three programs. */
+const MAX_TOKENS = 4500
+const MAX_BODY_BYTES = 20 * 1024
+const MAX_RECORDS = 15
 const MAX_LINE = 320
 const BURST_WINDOW_MS = 10 * 60 * 1000
 const BURST_MAX = 12

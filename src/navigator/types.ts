@@ -19,7 +19,15 @@ export type LastJob =
   | 'driver'
   | 'construction'
   | 'call_center'
+  | 'it_support'
+  | 'tech'
   | 'none'
+
+/** Career clusters in the sample occupation table. */
+export type ClusterId = 'it' | 'healthcare' | 'logistics' | 'trades' | 'finance' | 'retail' | 'hospitality'
+
+/** The person's answer on childcare after they mentioned children: null = not asked or not answered yet. */
+export type ChildcareAsk = 'accepted' | 'declined'
 
 export type Region = 'central' | 'north' | 'south' | 'east' | 'west'
 
@@ -49,6 +57,14 @@ export type SkillId =
 /** What the person told us. `null` = not answered yet. */
 export interface Profile {
   goal: Goal | null
+  /** The job the person said they want, when it is a row in the occupation table (e.g. OCC-103). */
+  targetOccupation: string | null
+  /** The career field they named, or the nearest one to a job that is not in the table. */
+  targetCluster: ClusterId | null
+  /** Their own short words for a job that is not in the table. Shown back on the card; never sent to partners. */
+  targetText: string | null
+  /** true once the person named a job or field, or said they have none in mind. */
+  targetAnswered: boolean
   /** Empty array + barriersAnswered = "none of these". */
   barriers: Barrier[]
   barriersAnswered: boolean
@@ -60,12 +76,17 @@ export interface Profile {
   /** true when the person chose not to give a ZIP. */
   zipSkipped: boolean
   household: Household | null
+  /** true when the person's own words mentioned children. Drives the childcare suggestion, never the plan by itself. */
+  mentionsChildren: boolean
+  /** Their answer to "add childcare?". Childcare is only added to barriers when they say yes. */
+  childcareAsk: ChildcareAsk | null
 }
 
 export interface Occupation {
   id: string
   title: Record<Lang, string>
   cluster: Record<Lang, string>
+  clusterId: ClusterId
   /** Sample hourly median wage, USD. Not a published figure. */
   sampleMedianWage: number
   educationMin: Education
@@ -122,6 +143,8 @@ export interface SupportItem {
   kind: 'support'
   id: string
   partner: Partner
+  /** false when the partner does not list the person's language. Shown, flagged, after the ones that do. */
+  langMatch: boolean
   why: string
   next: string
 }
@@ -152,10 +175,37 @@ export interface TrainingItem {
 
 export type PlanItem = SupportItem | CareerItem | TrainingItem
 
+/** One honest step between where the person is now and the job they named. */
+export type BridgeStep =
+  | { kind: 'now'; lastJob: LastJob; carried: SkillId[] }
+  | { kind: 'training'; program: Program; closes: SkillId[]; langMatch: boolean }
+  | { kind: 'credential'; education: Education; program: Program }
+  | { kind: 'entry'; occupation: Occupation; shared: SkillId[]; overlapPct: number }
+  | { kind: 'coach' }
+
+/**
+ * The stated goal, answered first.
+ *  - occupation: the job they named is a row in the table.
+ *  - cluster: they named a field; `target` is the closest job in it.
+ *  - nearest: the job they named is not in the table; `target` is the closest job in the nearest field.
+ *  - unknown: not in the table and no field is close. No target; a person can help.
+ */
+export interface GoalPath {
+  status: 'occupation' | 'cluster' | 'nearest' | 'unknown'
+  cluster: ClusterId | null
+  /** The person's words, when the job is not in the table. */
+  statedText: string | null
+  target: CareerItem | null
+  steps: BridgeStep[]
+}
+
 export interface Plan {
+  /** null when no job or field was named: the plan is then exactly the skill-overlap plan. */
+  goal: GoalPath | null
   support: SupportItem[]
-  /** Barriers with no partner in this ZIP and language. */
+  /** Barriers with no partner serving this ZIP. */
   supportGaps: Barrier[]
+  /** With a goal: jobs the person could start sooner, by skill overlap. Without one: the career steps. */
   career: CareerItem[]
   training: TrainingItem[]
   livingWage: number
@@ -185,4 +235,8 @@ export interface Referral {
   shared: { label: string; value: string }[]
   contact: string | null
   status: 'new' | 'contacted'
+  /** The needs in category form, so the queue reads the same in either language. */
+  needs?: Barrier[]
+  /** true for the seeded sample rows the operations view opens with. */
+  sample?: boolean
 }
