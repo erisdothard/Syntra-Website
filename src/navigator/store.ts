@@ -1,3 +1,4 @@
+import { costUsd, TYPICAL } from './config'
 import { PARTNERS } from './data'
 import type { AiCall, Lang, Partner, Referral } from './types'
 
@@ -45,8 +46,75 @@ export function savePartner(id: string, patch: Partial<Partner>): void {
   write(KEYS.partners, edits)
 }
 
+const HOUR_MS = 3_600_000
+
+/**
+ * Three clearly labelled sample referrals, so the operations view opens as a
+ * working queue instead of an empty one. Invented rows: `sample: true`, codes
+ * that say SAMPLE, sample partners. They are what loadReferrals() returns until
+ * this browser stores its own list, and what "Reset demo data" returns to.
+ */
+export function sampleReferrals(now: number = Date.now()): Referral[] {
+  const row = (n: number, hoursAgo: number, lang: Lang, partnerId: string, needs: Referral['needs'], status: Referral['status']): Referral => ({
+    code: `CW-SAMPLE-${n}`,
+    createdAt: new Date(now - hoursAgo * HOUR_MS).toISOString(),
+    lang,
+    partnerId,
+    partnerName: PARTNERS.find((p) => p.id === partnerId)?.name ?? 'Sample Career Center',
+    shared: [],
+    contact: null,
+    status,
+    needs,
+    sample: true,
+  })
+  return [
+    row(1, 2, 'en', 'SVC-311', ['transportation'], 'new'),
+    row(2, 5, 'es', 'SVC-303', ['childcare', 'transportation'], 'new'),
+    row(3, 26, 'en', 'CTR-001', [], 'contacted'),
+  ]
+}
+
+/** A short sample cost log: two sessions with the AI on and one where the rules took over. */
+export function sampleCalls(now: number = Date.now()): LoggedCall[] {
+  const model = (sessionId: string, step: AiCall['step'], hoursAgo: number, scale: number): LoggedCall => {
+    const inputTokens = Math.round(TYPICAL[step].inputTokens * scale)
+    const outputTokens = Math.round(TYPICAL[step].outputTokens * scale)
+    return {
+      step,
+      path: 'model',
+      model: null,
+      inputTokens,
+      outputTokens,
+      costUsd: costUsd(step, inputTokens, outputTokens),
+      sessionId,
+      at: new Date(now - hoursAgo * HOUR_MS).toISOString(),
+      sample: true,
+    }
+  }
+  const rules = (sessionId: string, step: AiCall['step'], hoursAgo: number): LoggedCall => ({
+    step,
+    path: 'rules',
+    model: null,
+    inputTokens: 0,
+    outputTokens: 0,
+    costUsd: 0,
+    reason: 'error',
+    sessionId,
+    at: new Date(now - hoursAgo * HOUR_MS).toISOString(),
+    sample: true,
+  })
+  return [
+    model('sample-01', 'explain', 2, 1.08),
+    model('sample-01', 'parse', 2, 0.94),
+    rules('sample-02', 'explain', 5),
+    rules('sample-02', 'parse', 5),
+    model('sample-03', 'explain', 26, 0.91),
+    model('sample-03', 'parse', 26, 1.12),
+  ]
+}
+
 export function loadReferrals(): Referral[] {
-  return read<Referral[]>(KEYS.referrals, [])
+  return read<Referral[] | null>(KEYS.referrals, null) ?? sampleReferrals()
 }
 
 export function addReferral(r: Referral): void {
@@ -63,10 +131,12 @@ export function setReferralStatus(code: string, status: Referral['status']): voi
 export interface LoggedCall extends AiCall {
   sessionId: string
   at: string
+  /** true for the seeded sample rows. */
+  sample?: boolean
 }
 
 export function loadCalls(): LoggedCall[] {
-  return read<LoggedCall[]>(KEYS.calls, [])
+  return read<LoggedCall[] | null>(KEYS.calls, null) ?? sampleCalls()
 }
 
 export function logCall(sessionId: string, call: AiCall): void {
