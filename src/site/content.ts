@@ -70,7 +70,7 @@ export const government = {
       title: 'Workforce services navigator',
       kind: 'AI assistant · Workforce board',
       text: 'Residents describe their situation in their own words, in English or Spanish, and get one plan: the support that steadies things first, then jobs and training. Database rules choose the services, AI only rewords them, and a person is one tap away. Staff get a queue and a log of every AI cost.',
-      href: 'https://www.syntraai.tech/demo/navigator',
+      href: 'https://sample-navigator.syntraai.tech',
     },
     {
       slug: 'sample-city',
