@@ -167,10 +167,10 @@ export function PageHero({
 }
 
 /** A ruled section: numbered label on the left, content on the right. */
-export function Band({ n, title, id, children }: { n: string; title: string; id?: string; children: ReactNode }) {
+export function Band({ n, title, id, wide = false, children }: { n: string; title: string; id?: string; wide?: boolean; children: ReactNode }) {
   return (
     <section id={id} className="px-6 md:px-12 lg:px-16 border-t border-border scroll-mt-24">
-      <div className="max-w-[1400px] mx-auto py-16 md:py-24 grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
+      <div className={`max-w-[1400px] mx-auto py-16 md:py-24 grid gap-x-16 ${wide ? 'gap-y-10' : 'lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] gap-y-8'}`}>
         <div>
           <p className="mono-label mb-3">{n}</p>
           <h2 className="display text-text" style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.9rem)', lineHeight: 1.08 }}>

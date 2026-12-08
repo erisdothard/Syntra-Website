@@ -488,6 +488,19 @@ textarea.demo-input { min-height: 132px; resize: vertical; }
 a:hover > .site-shot { border-color: rgba(255, 106, 26, 0.45); }
 .site-shot { transition: border-color 0.3s ease; aspect-ratio: 16 / 10; }
 
+/* Government page: brighter secondary text and labels, for readers skimming a vendor page. */
+.gov-page { --color-text-secondary: #A9ACB7; }
+.gov-page .hud { font-size: 11px; color: rgba(237, 237, 240, 0.78); }
+.demo-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-radius: 999px;
+  border: 1px solid rgba(255, 106, 26, 0.55); color: var(--color-text);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.demo-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-void); }
+.demo-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
 /* Government hero: three working demos stacked, the navigator's finished plan in front. */
 .gov-stack { position: relative; display: block; aspect-ratio: 1.36 / 1; }
 .gov-stack__img {

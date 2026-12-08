@@ -13,7 +13,7 @@ export function Government() {
     requestDemo(DEMO_TOPICS.quote)
   }
   return (
-    <>
+    <div className="gov-page">
       <PageHero
         eyebrow={government.eyebrow}
         headline={government.headline}
@@ -36,9 +36,9 @@ export function Government() {
         </a>
       </PageHero>
 
-      <Band n="01" id="demos" title={government.demosTitle}>
+      <Band n="01" id="demos" title={government.demosTitle} wide>
         <p className="max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed mb-12">{government.demosLead}</p>
-        <ul className="grid md:grid-cols-2 gap-x-10 gap-y-14">
+        <ul className="grid md:grid-cols-2 gap-x-10 gap-y-16">
           {government.demos.map((d, i) => (
             <li key={d.slug} className={i === 0 ? 'md:col-span-2' : undefined}>
               <a href={d.href} target="_blank" rel="noopener noreferrer" className="block group" tabIndex={-1} aria-hidden>
@@ -55,8 +55,8 @@ export function Government() {
               <p className="hud mt-5 mb-2">{d.kind}</p>
               <h3 className="display text-text text-lg md:text-xl">{d.title}</h3>
               <p className="mt-3 max-w-2xl text-sm md:text-base text-text-secondary leading-relaxed">{d.text}</p>
-              <a className="btn-ghost offer-link mt-5" href={d.href} target="_blank" rel="noopener noreferrer">
-                Open the demo <span aria-hidden>↗</span>
+              <a className="demo-btn mt-6" href={d.href} target="_blank" rel="noopener noreferrer">
+                Open the {d.title.toLowerCase()} <span aria-hidden>↗</span>
               </a>
             </li>
           ))}
@@ -71,11 +71,7 @@ export function Government() {
         <PointList points={government.buy} />
       </Band>
 
-      <Band n="04" title={government.experienceTitle}>
-        <PointList points={government.experience} />
-      </Band>
-
-      <Band n="05" title={government.workTitle}>
+      <Band n="04" title={government.workTitle}>
         <ul className="flex flex-col divide-y divide-border border-t border-border">
           {caseStudies.map((c) => {
             const live = projects.find((p) => p.title === c.project)?.live
@@ -98,12 +94,14 @@ export function Government() {
         </ul>
       </Band>
 
-      <Band n="06" title={government.enterpriseTitle}>
+      <Band n="05" title={government.experienceTitle}>
+        <PointList points={government.experience} />
+        <h3 className="display text-text text-lg md:text-xl mt-16 mb-8">{government.enterpriseTitle}</h3>
         <PointList points={government.enterprise} />
         <p className="mt-10 max-w-2xl text-sm text-text-secondary leading-relaxed border-l border-accent pl-4">{government.enterpriseNote}</p>
       </Band>
 
-      <Band n="07" title={government.safeguardsTitle}>
+      <Band n="06" title={government.safeguardsTitle}>
         <PointList points={government.safeguards} />
       </Band>
 
@@ -114,7 +112,7 @@ export function Government() {
         </div>
       </section>
 
-      <Band n="08" id="capability" title={government.classificationTitle}>
+      <Band n="07" id="capability" title={government.classificationTitle}>
         <PointList points={government.classification} />
         <a className="btn-ghost offer-link mt-12" href={government.capabilityPdf} download>
           Download the capability statement (PDF) <span aria-hidden>↓</span>
@@ -140,6 +138,6 @@ export function Government() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

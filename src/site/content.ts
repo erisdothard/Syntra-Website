@@ -114,7 +114,7 @@ export const government = {
     { title: 'Ten systems in production', text: 'Sites, platforms, CRMs and apps for private clients, listed further down with their write-ups.' },
   ] satisfies Point[],
   workTitle: 'Also in production, for private clients',
-  enterpriseTitle: 'Enterprise finance systems',
+  enterpriseTitle: 'Enterprise finance systems, from a staff role',
   enterprise: [
     { title: 'Inventory application', text: 'A web application that captures equipment inventory and exchanges data with Salesforce and a Snowflake data warehouse.' },
     { title: 'AI agents for finance operations', text: 'Agents that take over processes staff ran by hand, lien processing among them.' },
