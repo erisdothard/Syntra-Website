@@ -63,6 +63,7 @@ export function Navbar({ onTabOpen }: NavbarProps) {
             {TABS.map((t) => (
               <li key={t}><button onClick={() => handleTab(t)} className={link}>{t}</button></li>
             ))}
+            <li><a href="/government" className={link}>Government</a></li>
             <li><a href="#contact" onClick={handleContact} className={link}>Contact</a></li>
             <li><button type="button" onClick={handleBlueprint} className="nav-cta">Start a build</button></li>
           </ul>
@@ -88,7 +89,7 @@ export function Navbar({ onTabOpen }: NavbarProps) {
 
       <div
         className="md:hidden overflow-hidden transition-all duration-400 ease-out"
-        style={{ maxHeight: menuOpen ? 300 : 0, opacity: menuOpen ? 1 : 0, borderTop: menuOpen ? '1px solid rgba(255,255,255,0.08)' : 'none' }}
+        style={{ maxHeight: menuOpen ? 360 : 0, opacity: menuOpen ? 1 : 0, borderTop: menuOpen ? '1px solid rgba(255,255,255,0.08)' : 'none' }}
       >
         <ul className="flex flex-col gap-1 px-6 py-5">
           {TABS.map((t) => (
@@ -96,6 +97,7 @@ export function Navbar({ onTabOpen }: NavbarProps) {
               <button onClick={() => handleTab(t)} className={`w-full text-left py-3 px-2 rounded ${link} text-[12px]`}>{t}</button>
             </li>
           ))}
+          <li><a href="/government" className={`block py-3 px-2 rounded ${link} text-[12px]`}>Government</a></li>
           <li><a href="#contact" onClick={handleContact} className={`block py-3 px-2 rounded ${link} text-[12px] text-accent`}>Contact</a></li>
         </ul>
       </div>

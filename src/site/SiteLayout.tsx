@@ -6,6 +6,7 @@ const NAV = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/blueprint', label: 'How it works' },
+  { href: '/government', label: 'Government' },
 ]
 
 /** Header and footer for the addressed pages: plain links, no scroll choreography, no 3D. */
@@ -43,8 +44,8 @@ export function SiteLayout({ path, children }: { path: string; children: ReactNo
               </button>
             </nav>
           </div>
-          {/* Phones: the three links get their own row instead of a menu to open. */}
-          <ul className="sm:hidden mx-auto max-w-[1400px] flex gap-7 pb-1">
+          {/* Phones: the links get their own row instead of a menu to open. */}
+          <ul className="sm:hidden mx-auto max-w-[1400px] flex justify-between gap-3 pb-1 whitespace-nowrap max-[379px]:[&_a]:tracking-[0.06em] max-[379px]:[&_a]:text-[10px]">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className={link(n.href)} aria-current={path === n.href ? 'page' : undefined}>
