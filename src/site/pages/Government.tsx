@@ -21,9 +21,9 @@ export function Government() {
         facts={government.heroFacts}
         aside={
           <a href="#demos" className="gov-stack" aria-label="See the working demonstrations">
-            <img className="gov-stack__img gov-stack__back" src="/img/gov-demo-utility-v3.jpg" alt="" width={1440} height={900} />
-            <img className="gov-stack__img gov-stack__mid" src="/img/gov-demo-sample-city-v3.jpg" alt="" width={1440} height={900} />
-            <img className="gov-stack__img gov-stack__front" src="/img/gov-demo-navigator-v3.jpg" alt="" width={1440} height={900} fetchPriority="high" />
+            <img className="gov-stack__img gov-stack__back" src="/img/gov-demo-utility-v4.jpg" alt="" width={1440} height={900} />
+            <img className="gov-stack__img gov-stack__mid" src="/img/gov-demo-sample-city-v4.jpg" alt="" width={1440} height={900} />
+            <img className="gov-stack__img gov-stack__front" src="/img/gov-demo-navigator-v4.jpg" alt="" width={1440} height={900} fetchPriority="high" />
           </a>
         }
       >
@@ -44,11 +44,11 @@ export function Government() {
               <a href={d.href} target="_blank" rel="noopener noreferrer" className="block group" tabIndex={-1} aria-hidden>
                 <img
                   className="site-shot transition-opacity duration-300 group-hover:opacity-90"
-                  src={`/img/gov-demo-${d.slug}-v3.jpg`}
+                  src={`/img/gov-demo-${d.slug}-v4.jpg`}
                   alt=""
                   width={1440}
                   height={900}
-                  loading={i < 3 ? 'eager' : 'lazy'}
+                  loading="eager"
                   decoding="async"
                 />
               </a>
