@@ -142,6 +142,8 @@ export function PageHero({
             >
               {headline}
             </h1>
+            {/* On phones the visual follows the headline, so proof lands on the first screen. */}
+            {aside && <div className="lg:hidden mt-8">{aside}</div>}
             {lead && <p className="mt-8 max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed">{lead}</p>}
             {children && <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">{children}</div>}
             {prices && <PriceStrip />}
@@ -156,7 +158,7 @@ export function PageHero({
               </dl>
             )}
           </div>
-          {aside}
+          {aside && <div className="hidden lg:block">{aside}</div>}
         </div>
       </div>
       {!art && <div className="site-hero-rule" aria-hidden />}

@@ -48,7 +48,7 @@ export function Government() {
                   alt=""
                   width={1440}
                   height={900}
-                  loading="lazy"
+                  loading={i < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
               </a>

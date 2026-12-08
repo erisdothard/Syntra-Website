@@ -486,7 +486,7 @@ textarea.demo-input { min-height: 132px; resize: vertical; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 106, 26, 0.04);
 }
 a:hover > .site-shot { border-color: rgba(255, 106, 26, 0.45); }
-.site-shot { transition: border-color 0.3s ease; }
+.site-shot { transition: border-color 0.3s ease; aspect-ratio: 16 / 10; }
 
 /* Government hero: three working demos stacked, the navigator's finished plan in front. */
 .gov-stack { position: relative; display: block; aspect-ratio: 1.36 / 1; }
@@ -497,8 +497,8 @@ a:hover > .site-shot { border-color: rgba(255, 106, 26, 0.45); }
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 /* Each layer behind shows only its header bar above the next one. */
-.gov-stack__back { top: 0; left: 8%; opacity: 0.5; }
-.gov-stack__mid { top: 11%; left: 4%; opacity: 0.8; }
+.gov-stack__back { top: 0; left: 8%; filter: brightness(0.45); }
+.gov-stack__mid { top: 11%; left: 4%; filter: brightness(0.7); }
 .gov-stack__front { top: 22%; left: 0; }
 .gov-stack:hover .gov-stack__front { transform: translateY(-6px); border-color: rgba(255, 106, 26, 0.45); }
 .site-facts > div:first-child dd { color: var(--color-text); }
