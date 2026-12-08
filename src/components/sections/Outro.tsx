@@ -198,6 +198,7 @@ export function Outro({ onTabOpen }: Props) {
               <button className="btn-ghost" onClick={() => onTabOpen('about')}>About</button>
               <a className="btn-ghost" href="/work">Case studies</a>
               <a className="btn-ghost" href="/blueprint">How a build works</a>
+              <a className="btn-ghost" href="/government">Public sector</a>
               <a className="btn-ghost" href="mailto:erisdothard@syntraai.tech">erisdothard@syntraai.tech</a>
             </div>
             <div className="flex gap-6">

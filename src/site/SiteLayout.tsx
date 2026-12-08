@@ -75,6 +75,7 @@ export function SiteLayout({ path, children }: { path: string; children: ReactNo
                 {n.label}
               </a>
             ))}
+            <a className="btn-ghost py-3" href="/government">Public sector</a>
             <a className="btn-ghost py-3" href="mailto:erisdothard@syntraai.tech">erisdothard@syntraai.tech</a>
           </div>
           <div className="flex gap-6">
@@ -142,9 +143,9 @@ export function PageHero({
 }
 
 /** A ruled section: numbered label on the left, content on the right. */
-export function Band({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+export function Band({ n, title, id, children }: { n: string; title: string; id?: string; children: ReactNode }) {
   return (
-    <section className="px-6 md:px-12 lg:px-16 border-t border-border">
+    <section id={id} className="px-6 md:px-12 lg:px-16 border-t border-border scroll-mt-24">
       <div className="max-w-[1400px] mx-auto py-16 md:py-24 grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
         <div>
           <p className="mono-label mb-3">{n}</p>

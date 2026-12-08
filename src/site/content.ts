@@ -46,8 +46,8 @@ export const founder = {
 
 export const government = {
   eyebrow: 'For public agencies',
-  headline: 'Websites, applications and internal systems for public offices. Quoted in writing, and owned by the agency.',
-  lead: 'Syntra AI is a Nashville software consultancy. One senior developer scopes the work, builds it and hands it over, with the code, the database and the accounts in the agency\'s name.',
+  headline: 'Websites, applications and internal systems for public offices.',
+  lead: 'Syntra AI is a Nashville software consultancy. One senior developer scopes the work, quotes it in writing, builds it and hands it over, with the code, the database and the accounts in the agency\'s name.',
   buildTitle: 'What we build for an office',
   build: [
     { title: 'Public websites', text: 'Department and program sites that staff update themselves, checked against WCAG 2.1 A and AA rules before handover.' },
@@ -57,6 +57,45 @@ export const government = {
     { title: 'Integrations', text: 'Connections to the systems already in place: payments, email, calendars and data exchange standards.' },
     { title: 'Mobile apps', text: 'Phone apps for iOS and Android from one codebase, with a web version.' },
   ] satisfies Point[],
+  demosTitle: 'Working demonstrations',
+  demosLead: 'Built to show an office the system before it buys. Each one runs at its own link on sample data, so a reviewer can click through it instead of reading about it.',
+  demos: [
+    {
+      slug: 'navigator',
+      title: 'Workforce services navigator',
+      kind: 'AI assistant · Workforce board',
+      text: 'Residents describe their situation in their own words, in English or Spanish, and get one plan: the support that steadies things first, then jobs and training. Database rules choose the services, AI only rewords them, and a person is one tap away. Staff get a queue and a log of every AI cost.',
+      href: 'https://www.syntraai.tech/demo/navigator',
+    },
+    {
+      slug: 'sample-city',
+      title: 'City website',
+      kind: 'Municipal government',
+      text: 'Pay a bill, report a problem, find a meeting. Departments, council, boards, agendas and an events calendar, with a tour of how staff edit pages themselves.',
+      href: 'https://syntra-demo-sample-city-static.vercel.app',
+    },
+    {
+      slug: 'utility',
+      title: 'Water utility website',
+      kind: 'Public utility',
+      text: 'Bill pay, start and stop service, problem reports, outage alerts on a service-area map, water quality reports and capital projects.',
+      href: 'https://syntra-demo-utility-site.vercel.app',
+    },
+    {
+      slug: 'county-clerk',
+      title: 'Clerk of court website',
+      kind: 'County office',
+      text: 'Records, licenses, jury duty and fines, organised by the task a resident came to do, with an assistant that answers only from published Clerk pages.',
+      href: 'https://syntra-demo-county-clerk.vercel.app',
+    },
+    {
+      slug: 'legal-aid-dashboard',
+      title: 'Program evaluation dashboard',
+      kind: 'State grant program · Data',
+      text: 'Cases, services and outcomes across 26 providers. Row-level security narrows the report to each provider, small counts are suppressed in the public view, and every data rule is in a register.',
+      href: 'https://syntra-demo-legal-aid-dashboard.vercel.app',
+    },
+  ],
   buyTitle: 'How an office buys',
   buy: [
     { title: 'A written quote', text: 'Send the need. You get a written scope and a price for it, ready for the file.' },
@@ -67,9 +106,9 @@ export const government = {
   experienceTitle: 'Experience behind the work',
   experience: [
     { title: 'Regulated banking', text: 'Production integrations for 50+ bank clients at CPI Card Group, shipped under formal change control.' },
-    { title: 'Ten systems in production', text: 'Sites, platforms, CRMs and apps for private clients. Each one is listed below with its write-up.' },
+    { title: 'Ten systems in production', text: 'Sites, platforms, CRMs and apps for private clients, listed further down with their write-ups.' },
   ] satisfies Point[],
-  workTitle: 'Past work, live and linked',
+  workTitle: 'Also in production, for private clients',
   enterpriseTitle: 'Enterprise finance systems',
   enterprise: [
     { title: 'Inventory application', text: 'A web application that captures equipment inventory and exchanges data with Salesforce and a Snowflake data warehouse.' },
@@ -107,9 +146,10 @@ export const government = {
     { title: 'A record of every change', text: 'Activity logs on admin actions, so an office can answer who changed what.' },
     { title: 'AI under supervision', text: 'Agents run in observation before they act, are graded against a fixed set of cases, and can be halted at once.' },
   ] satisfies Point[],
-  classificationTitle: 'For the file',
+  classificationTitle: 'Capability statement',
+  capabilityPdf: '/syntra-ai-capability-statement.pdf',
   classification: [
-    { title: 'Business', text: 'Syntra AI, Nashville, Tennessee. Sole proprietor: Eris Dothard.' },
+    { title: 'Business', text: 'Syntra AI, Nashville, Tennessee. Owner and lead developer: Eris Dothard.' },
     { title: 'Metro Nashville supplier', text: 'Registered in Metro iSupplier. Supplier number 900002717.' },
     { title: 'NAICS', text: '541511 Custom Computer Programming Services · 541512 Computer Systems Design Services.' },
     { title: 'UNSPSC', text: '81112103 Website design · 81111504 Application programming · 81111500 Software engineering · 80101507 IT consultation.' },
