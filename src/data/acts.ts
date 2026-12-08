@@ -35,20 +35,20 @@ export const acts: Act[] = [
   {
     n: 2,
     label: 'Stage two · Full power',
-    title: 'No more retyping',
-    headline: 'No more retyping.',
+    title: 'Made to fit your business',
+    headline: 'Made to fit your business.',
     body:
-      'Orders, bookings and customer details land in one system, so your whole team works from the same live record, not five apps.',
+      'Your website, the tools your team uses and the information behind them work as one, shaped around the way you already operate.',
     tone: 'data',
     align: 'right',
   },
   {
     n: 3,
     label: 'Stage three · It flies itself',
-    title: 'AI runs the routine',
-    headline: 'AI runs the routine.',
+    title: 'Busywork, handled',
+    headline: 'Busywork, handled.',
     body:
-      'Agents sort inquiries, read documents and draft replies. Your team approves what matters, and every action is logged.',
+      'Requests get sorted, paperwork gets filed and replies come back ready to send. Your people keep the final say on everything.',
     tone: 'hot',
     align: 'left',
   },
