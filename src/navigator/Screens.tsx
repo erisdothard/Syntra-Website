@@ -37,11 +37,11 @@ export function Consent({
       <div className="nv-card space-y-3">
         <h2 className="text-lg">{t.consentShared}</h2>
         <p className="nv-small nv-muted">
-          {t.staffSendTo}: <strong className="text-[#1b2430]">{dest.partnerName}</strong> ({dest.partnerId})
+          {t.staffSendTo}: <strong className="nv-ink">{dest.partnerName}</strong> ({dest.partnerId})
         </p>
         <dl className="space-y-2">
           {rows.map((r) => (
-            <div key={r.label} className="border-b border-[#d3d9d1] pb-2 last:border-none">
+            <div key={r.label} className="nv-shared-row">
               <dt className="nv-small nv-muted">{r.label}</dt>
               <dd className="m-0 font-semibold break-words">{r.value}</dd>
             </div>
@@ -83,7 +83,7 @@ export function Consent({
           <input
             id="nv-agree"
             type="checkbox"
-            className="h-6 w-6 flex-none accent-[#0d5957]"
+            className="nv-check h-6 w-6 flex-none"
             checked={agreed}
             onChange={(e) => {
               setAgreed(e.target.checked)
@@ -225,7 +225,7 @@ export function Talk({
       </div>
       <button type="button" className="nv-btn nv-btn-ghost" onClick={onBack}>
         <Icon name="back" size={18} />
-        {lang === 'es' ? 'Atrás' : 'Back'}
+        {t.back}
       </button>
     </section>
   )

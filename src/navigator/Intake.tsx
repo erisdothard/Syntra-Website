@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { LAST_JOBS } from './data'
+import { CLUSTER_ORDER, CLUSTERS, LAST_JOBS } from './data'
 import { isMecklenburgZip } from './engine'
 import { BARRIER_LABELS, EDUCATION_LABELS, GOAL_LABELS, HOUSEHOLD_LABELS } from './i18n'
 import { COPY } from './copy'
-import { keywordParse } from './text'
+import { cleanTargetText, keywordParse, matchTarget, scrubPii } from './text'
 import type { Barrier, Education, Goal, Household, Lang, Profile } from './types'
 import { Choice, Icon, type S } from './ui'
 import { useScreenHeading, type QuestionKey } from './view'
@@ -166,9 +166,11 @@ export function Question({
   const [zipError, setZipError] = useState(false)
   const [jobText, setJobText] = useState(profile.lastJobText ?? '')
   const [jobError, setJobError] = useState(false)
+  const [wantText, setWantText] = useState(profile.targetOccupation ? '' : profile.targetText ?? '')
 
   const heading = {
     goal: t.qGoal,
+    target: t.qTarget,
     barriers: t.qBarriers,
     education: t.qEducation,
     lastJob: t.qLastJob,
@@ -185,6 +187,56 @@ export function Question({
             {GOAL_LABELS[g][lang]}
           </Choice>
         ))}
+      </div>
+    )
+  } else if (q === 'target') {
+    const pickedField = !profile.targetOccupation && !profile.targetText ? profile.targetCluster : null
+    body = (
+      <div className="space-y-5">
+        <div role="group" aria-labelledby="nv-h1" className="grid gap-3">
+          {CLUSTER_ORDER.map((id) => (
+            <Choice
+              key={id}
+              selected={pickedField === id}
+              onClick={() => onAnswer({ targetCluster: id, targetOccupation: null, targetText: null, targetAnswered: true })}
+            >
+              {CLUSTERS[id][lang]}
+            </Choice>
+          ))}
+          <Choice
+            selected={profile.targetAnswered && !profile.targetCluster && !profile.targetOccupation && !profile.targetText}
+            onClick={() => onAnswer({ targetCluster: null, targetOccupation: null, targetText: null, targetAnswered: true })}
+          >
+            {t.targetNone}
+          </Choice>
+        </div>
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!wantText.trim()) return
+            if (!onCheckText(wantText)) return
+            // Same order as free text: privacy scrub, then the deterministic match against the occupation table.
+            const clean = scrubPii(wantText).text
+            const match = matchTarget(clean)
+            onAnswer({
+              targetOccupation: match?.occupation ?? null,
+              targetCluster: match?.cluster ?? null,
+              // Kept only when the job is not a row in the table, so the plan can say so plainly.
+              targetText: match && !match.outside ? null : cleanTargetText(clean),
+              targetAnswered: true,
+            })
+          }}
+        >
+          <label htmlFor="nv-want" className="nv-label">
+            {t.targetOther}
+            <span className="sr-only">: {t.targetOtherLabel}</span>
+          </label>
+          <input id="nv-want" className="nv-input" value={wantText} maxLength={80} onChange={(e) => setWantText(e.target.value)} />
+          <button type="submit" className="nv-btn nv-btn-secondary nv-btn-block" disabled={!wantText.trim()}>
+            {t.continue}
+          </button>
+        </form>
       </div>
     )
   } else if (q === 'barriers') {
@@ -358,7 +410,7 @@ export function Question({
       {body}
       <button type="button" className="nv-btn nv-btn-ghost" onClick={onBack}>
         <Icon name="back" size={18} />
-        {lang === 'es' ? 'Atrás' : 'Back'}
+        {t.back}
       </button>
     </section>
   )

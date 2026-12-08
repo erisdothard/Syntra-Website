@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useState } from 'react'
 import { costUsd, MODELS, TYPICAL, typicalSessionUsd } from './config'
 import { COPY } from './copy'
-import { BARRIER_NOUN, formatDate, LANG_NAMES, usd } from './i18n'
+import { BARRIER_LABELS, BARRIER_NOUN, formatDate, LANG_NAMES, STRINGS, usd } from './i18n'
 import { BARRIER_ORDER, REGION_ORDER, SAMPLE_NEEDS, SAMPLE_WEEK } from './opsSample'
 import { loadCalls, loadPartners, loadReferrals, resetDemo, savePartner, setReferralStatus, todayIso, type LoggedCall } from './store'
 import type { Lang, Partner, Referral } from './types'
-import { Icon, type S } from './ui'
+import { Icon, SampleTag, type S } from './ui'
 
 const STALE_DAYS = 60
 
@@ -30,13 +30,16 @@ function useStore() {
 
 function Funnel({ lang, referrals, calls }: { lang: Lang; referrals: Referral[]; calls: LoggedCall[] }) {
   const c = COPY[lang]
-  const sessions = new Set(calls.map((x) => x.sessionId))
-  const plans = new Set(calls.filter((x) => x.step === 'explain').map((x) => x.sessionId))
+  // The seeded sample rows are already inside the sample week's figures; only this browser's own activity adds to them.
+  const live = calls.filter((x) => !x.sample)
+  const sent = referrals.filter((r) => !r.sample)
+  const sessions = new Set(live.map((x) => x.sessionId))
+  const plans = new Set(live.filter((x) => x.step === 'explain').map((x) => x.sessionId))
   const values = [
     SAMPLE_WEEK.started + sessions.size,
     SAMPLE_WEEK.plans + plans.size,
-    SAMPLE_WEEK.askedPerson + referrals.length,
-    SAMPLE_WEEK.contacted + referrals.filter((r) => r.status === 'contacted').length,
+    SAMPLE_WEEK.askedPerson + sent.length,
+    SAMPLE_WEEK.contacted + sent.filter((r) => r.status === 'contacted').length,
   ]
   const max = values[0]
   return (
@@ -66,7 +69,7 @@ function Needs({ lang }: { lang: Lang }) {
   return (
     <section aria-labelledby="nv-ops-needs" className="nv-panel nv-ops-needs">
       <h2 id="nv-ops-needs">{c.needsH2}</h2>
-      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-labelledby="nv-ops-needs">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={STRINGS[lang].tableOf(c.needsH2)}>
         <table className="nv-heat">
           <caption className="sr-only">{c.needsNote}</caption>
           <thead>
@@ -158,7 +161,7 @@ function Queue({ t, lang, referrals }: { t: S; lang: Lang; referrals: Referral[]
           </a>
         </div>
       ) : (
-        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-labelledby="nv-ops-queue">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffQueue)}>
           <table className="nv-table nv-table-ops">
             <thead>
               <tr>
@@ -172,10 +175,16 @@ function Queue({ t, lang, referrals }: { t: S; lang: Lang; referrals: Referral[]
             </thead>
             <tbody>
               {referrals.map((r) => {
-                const needs = r.shared.find((x) => x.label === t.fieldBarriers)?.value ?? '—'
+                // Stored in category form, so the row reads in the viewer's language whatever language it was sent in.
+                const needs = r.needs
+                  ? r.needs.map((b) => BARRIER_LABELS[b][lang]).join(', ') || t.noBarriers
+                  : r.shared.find((x) => x.label === STRINGS.en.fieldBarriers || x.label === STRINGS.es.fieldBarriers)?.value ?? '—'
                 return (
-                  <tr key={r.code}>
-                    <td className="font-mono font-semibold">{r.code}</td>
+                  <tr key={r.code} data-sample={r.sample ?? false}>
+                    <td className="nv-nowrap">
+                      <span className="font-mono font-semibold">{r.code}</span>
+                      {r.sample && <SampleTag t={t} />}
+                    </td>
                     <td>{new Date(r.createdAt).toLocaleString(lang === 'es' ? 'es-US' : 'en-US', { dateStyle: 'short', timeStyle: 'short' })}</td>
                     <td>{r.partnerName}</td>
                     <td>{needs}</td>
@@ -196,6 +205,7 @@ function Queue({ t, lang, referrals }: { t: S; lang: Lang; referrals: Referral[]
           </table>
         </div>
       )}
+      {referrals.some((r) => r.sample) && <p className="nv-panel-note">{t.staffQueueNote}</p>}
     </section>
   )
 }
@@ -298,7 +308,7 @@ function Resources({ t, lang, partners, onSaved }: { t: S; lang: Lang; partners:
         </h2>
         <p className={`nv-state ${stale ? 'is-warn' : 'is-good'}`}>{stale ? c.staleCount(stale) : c.allFresh}</p>
       </div>
-      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-labelledby="nv-ops-res">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffResources)}>
         <table className="nv-table nv-table-ops">
           <thead>
             <tr>
@@ -331,11 +341,11 @@ function CostLog({ calls, t, lang }: { calls: LoggedCall[]; t: S; lang: Lang }) 
       {calls.length === 0 ? (
         <p className="nv-empty">{t.staffNoCalls}</p>
       ) : (
-        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-labelledby="nv-ops-log">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={t.tableOf(t.staffCostLog)}>
           <table className="nv-table nv-table-ops">
             <thead>
               <tr>
-                <th scope="col">{lang === 'es' ? 'Sesión' : 'Session'}</th>
+                <th scope="col">{t.session}</th>
                 <th scope="col">{t.costStep}</th>
                 <th scope="col">{t.costHow}</th>
                 <th scope="col" className="num">
@@ -348,10 +358,13 @@ function CostLog({ calls, t, lang }: { calls: LoggedCall[]; t: S; lang: Lang }) 
             </thead>
             <tbody>
               {calls.slice(0, 40).map((x, i) => (
-                <tr key={`${x.sessionId}-${x.at}-${i}`}>
-                  <td className="font-mono text-xs">{x.sessionId.slice(-8)}</td>
+                <tr key={`${x.sessionId}-${x.at}-${i}`} data-sample={x.sample ?? false}>
+                  <td className="nv-nowrap">
+                    <span className="font-mono text-xs">{x.sessionId.slice(-9)}</span>
+                    {x.sample && <SampleTag t={t} />}
+                  </td>
                   <td>{x.step === 'parse' ? c.costRead : c.costWords}</td>
-                  <td>{x.path === 'model' ? MODELS[x.step].label : `${c.costRulesShort}${x.reason ? ` (${x.reason})` : ''}`}</td>
+                  <td>{x.path === 'model' ? MODELS[x.step].label : `${c.costRulesShort}${x.reason ? ` (${t.staffReason[x.reason]})` : ''}`}</td>
                   <td className="num">{(x.inputTokens + x.outputTokens).toLocaleString()}</td>
                   <td className="num">{usd(x.costUsd)}</td>
                 </tr>
@@ -360,6 +373,7 @@ function CostLog({ calls, t, lang }: { calls: LoggedCall[]; t: S; lang: Lang }) 
           </table>
         </div>
       )}
+      {calls.some((x) => x.sample) && <p className="nv-panel-note">{t.staffLogNote}</p>}
     </section>
   )
 }

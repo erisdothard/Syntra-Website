@@ -28,9 +28,17 @@ import { z } from 'zod'
  */
 
 const MODEL = 'claude-sonnet-5-5'
+/**
+ * Caps sized to the largest plan the client can build, measured over every
+ * reachable profile (132,000 of them, both languages): 14 records (7 supports,
+ * the goal job, 3 sooner jobs, 3 programs), 8 facts on a record, a 5.7 KB body.
+ * 8 KB leaves room for staff edits to partner hours and eligibility (160
+ * characters each). Anything larger did not come from the navigator.
+ */
 const MAX_TOKENS = 3000
-const MAX_BODY_BYTES = 12 * 1024
-const MAX_RECORDS = 10
+const MAX_BODY_BYTES = 8 * 1024
+const MAX_RECORDS = 14
+const MAX_FACTS = 8
 const MAX_LINE = 320
 const BURST_WINDOW_MS = 10 * 60 * 1000
 const BURST_MAX = 12
@@ -54,13 +62,20 @@ const RequestSchema = z.object({
         id: z.string().regex(RECORD_ID),
         kind: z.enum(['support', 'career', 'training']),
         name: z.string().max(120),
-        facts: z.array(z.string().max(240)).max(10),
+        facts: z.array(z.string().max(240)).max(MAX_FACTS),
       }),
     )
     .min(1)
     .max(MAX_RECORDS),
 })
 
+/**
+ * No .max() on the strings here on purpose. Structured output does not enforce
+ * string length: the SDK moves the limit into the field description and then
+ * validates the whole reply with this schema, so one over-long line would throw
+ * and discard every item. The length limit is stated in the prompt and enforced
+ * per item below (MAX_LINE), which drops only the offending record.
+ */
 const OutputSchema = z.object({
   items: z.array(
     z.object({
@@ -76,6 +91,7 @@ const SYSTEM = `You write the plain-language lines of a job seeker's plan for a 
 You receive a list of records the navigator already chose. For each record, write:
 - why: one or two short sentences on why it fits this person.
 - next_step: one short sentence saying exactly what to do next.
+- Keep why and next_step under ${MAX_LINE} characters each.
 
 Rules:
 - Return exactly one item per record, with record_id copied exactly.

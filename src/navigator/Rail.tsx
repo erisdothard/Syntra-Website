@@ -3,9 +3,10 @@ import { MODELS } from './config'
 import { COPY } from './copy'
 import { usd } from './i18n'
 import type { Removed } from './text'
+import { STRINGS } from './i18n'
 import type { AiCall, Lang, Profile } from './types'
 import type { S } from './ui'
-import { fieldLabel, profileValue, QUESTION_ORDER, type ParseInfo, type QuestionKey } from './view'
+import { answered, fieldLabel, profileValue, QUESTION_ORDER, type ParseInfo } from './view'
 
 /**
  * The workspace's right-hand rail. On a laptop it sits beside the flow and shows
@@ -14,26 +15,9 @@ import { fieldLabel, profileValue, QUESTION_ORDER, type ParseInfo, type Question
  * disclosure under the flow.
  */
 
-function isAnswered(q: QuestionKey, p: Profile): boolean {
-  switch (q) {
-    case 'goal':
-      return p.goal !== null
-    case 'barriers':
-      return p.barriersAnswered
-    case 'education':
-      return p.education !== null
-    case 'lastJob':
-      return p.lastJob !== null
-    case 'zip':
-      return p.zip !== null || p.zipSkipped
-    case 'household':
-      return p.household !== null
-  }
-}
-
 function LiveProfile({ t, lang, profile, parse }: { t: S; lang: Lang; profile: Profile; parse: ParseInfo | null }) {
   const c = COPY[lang]
-  const any = QUESTION_ORDER.some((q) => isAnswered(q, profile))
+  const any = QUESTION_ORDER.some((q) => answered(q, profile))
   const removedLabel: Record<Removed, string> = { name: t.removedName, phone: t.removedPhone, email: t.removedEmail, id: t.removedId }
   return (
     <section aria-labelledby="nv-rail-heard" className="nv-rail-block">
@@ -43,7 +27,7 @@ function LiveProfile({ t, lang, profile, parse }: { t: S; lang: Lang; profile: P
       {!any && <p className="nv-rail-empty">{c.railHeardEmpty}</p>}
       <dl className="nv-facts">
         {QUESTION_ORDER.map((q) => {
-          const done = isAnswered(q, profile)
+          const done = answered(q, profile)
           const fromText = parse?.fromText.includes(q)
           const src = !done ? null : fromText ? (parse?.call.path === 'model' ? 'ai' : 'rules') : 'tap'
           const value = done ? profileValue(q, profile, lang, t) : ''
@@ -101,6 +85,7 @@ export function HowItDecides({ lang }: { lang: Lang }) {
 
 function SessionCost({ lang, calls, crisisChecks }: { lang: Lang; calls: AiCall[]; crisisChecks: number }) {
   const c = COPY[lang]
+  const t = STRINGS[lang]
   const of = (step: AiCall['step']) => calls.filter((x) => x.step === step)
   const line = (cs: AiCall[], step: 'parse' | 'explain') => {
     if (cs.length === 0) return { how: c.costPending, tokens: '—', cost: '—', model: false }
@@ -139,9 +124,9 @@ function SessionCost({ lang, calls, crisisChecks }: { lang: Lang; calls: AiCall[
         <caption className="sr-only">{c.railCost}</caption>
         <thead className="sr-only">
           <tr>
-            <th scope="col">Step</th>
-            <th scope="col">How</th>
-            <th scope="col">USD</th>
+            <th scope="col">{t.costStep}</th>
+            <th scope="col">{t.costHow}</th>
+            <th scope="col">{t.costUsd}</th>
           </tr>
         </thead>
         <tbody>
@@ -205,7 +190,7 @@ export function Rail({
 }
 
 /** True on laptop widths, where the rail sits beside the flow instead of folding under it. */
-export function useWide(query = '(min-width: 1024px)'): boolean {
+function useWide(query = '(min-width: 1024px)'): boolean {
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
   useEffect(() => {
     const m = window.matchMedia(query)
