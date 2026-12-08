@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syntra AI · Capability statement</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #15171c; font-size: 9pt; line-height: 1.4; }
+  .page { width: 8.5in; height: 11in; padding: 0.45in 0.55in 0.4in; display: flex; flex-direction: column; }
+  header { gap: 24px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #ff6a1a; padding-bottom: 12px; }
+  .brand { font-weight: 800; font-size: 22pt; letter-spacing: 0.02em; }
+  .brand small { white-space: nowrap; display: block; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #6b6f78; margin-top: 2px; }
+  .doc { text-align: right; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.16em; color: #6b6f78; }
+  .doc b { white-space: nowrap; display: block; color: #15171c; font-size: 12pt; letter-spacing: 0.04em; text-transform: none; }
+  .summary { margin: 12px 0 2px; font-size: 9.8pt; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 28px; margin-top: 10px; flex: 1; }
+  h2 { font-size: 7.6pt; letter-spacing: 0.16em; text-transform: uppercase; color: #ff6a1a; margin: 11px 0 5px; font-weight: 700; }
+  ul { margin: 0; padding-left: 14px; }
+  li { margin: 0 0 2.5px; }
+  .demo { margin: 0 0 4px; }
+  .demo b { display: block; }
+  .demo span { color: #4b4f58; }
+  .demo a { white-space: nowrap; display: inline-block; }
+  a { color: #15171c; text-decoration: none; border-bottom: 1px solid #ffb48a; font-size: 8.4pt; }
+  aside { background: #f4f4f2; padding: 4px 16px 14px; border-radius: 4px; }
+  dl { margin: 0; }
+  dt { font-size: 7.2pt; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6f78; margin-top: 6px; }
+  dd { margin: 1px 0 0; font-weight: 600; }
+  dd.light { font-weight: 400; }
+  footer { border-top: 1px solid #d8d8d4; padding-top: 10px; display: flex; justify-content: space-between; font-size: 8.6pt; color: #4b4f58; }
+  footer b { color: #15171c; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">SYNTRA AI<small>Software consultancy · Nashville, Tennessee</small></div>
+    <div class="doc">Capability statement<b>Public sector</b></div>
+  </header>
+
+  <p class="summary">Syntra AI builds public websites, resident portals, internal tools and supervised AI assistance for public offices. One senior developer scopes the work, builds it and hands it over. The source code, the database and the accounts belong to the agency from the start.</p>
+
+  <div class="grid">
+    <div>
+      <h2>Core competencies</h2>
+      <ul>
+        <li><b>Public websites</b> that staff update themselves, checked against WCAG 2.1 A and AA before handover.</li>
+        <li><b>Portals and online services:</b> forms, applications, logins and status tracking for residents, vendors or staff.</li>
+        <li><b>Internal tools and case tracking</b> that replace spreadsheets and shared inboxes, with a log of every change.</li>
+        <li><b>AI assistance with a person in charge:</b> every action logged with its cost; staff approve what matters.</li>
+        <li><b>Integrations and data:</b> payments, email, CRMs and data exchange (XML, CSV, JSON, OAuth 2.0).</li>
+        <li><b>Mobile apps</b> for iOS and Android from one codebase, with a web version.</li>
+      </ul>
+
+      <h2>Working demonstrations (sample data, live links)</h2>
+      <div class="demo"><b>Workforce services navigator</b><span>English and Spanish; rules choose services, AI only rewords them.</span><br><a href="https://www.syntraai.tech/demo/navigator">syntraai.tech/demo/navigator</a></div>
+      <div class="demo"><b>City website</b><span>Bill pay, problem reports, meetings and staff editing.</span><br><a href="https://sample-city.syntraai.tech">sample-city.syntraai.tech</a></div>
+      <div class="demo"><b>Water utility website</b><span>Service requests, outage map and water quality.</span><br><a href="https://sample-utility.syntraai.tech">sample-utility.syntraai.tech</a></div>
+      <div class="demo"><b>Clerk of court website</b><span>Records, licenses and fines, with an assistant limited to published pages.</span><br><a href="https://sample-clerk.syntraai.tech">sample-clerk.syntraai.tech</a></div>
+      <div class="demo"><b>Program evaluation dashboard</b><span>26 providers, row-level security and suppression.</span><br><a href="https://sample-dashboard.syntraai.tech">sample-dashboard.syntraai.tech</a></div>
+
+      <h2>What sets the work apart</h2>
+      <ul>
+        <li>The agency owns the code, database and accounts.</li>
+        <li>Access enforced in the database, covered by tests.</li>
+        <li>Accessibility tested with axe-core before handover.</li>
+        <li>AI runs in observation first, graded on fixed cases, and can be halted at once.</li>
+        <li>Scope, changes and handover documented in writing.</li>
+      </ul>
+
+    </div>
+
+    <aside>
+      <h2>Company data</h2>
+      <dl>
+        <dt>Business</dt><dd>Syntra AI</dd>
+        <dt>Owner and lead developer</dt><dd>Eris Dothard</dd>
+        <dt>Location</dt><dd>Nashville, Tennessee</dd>
+        <dt>Metro Nashville supplier</dt><dd>No. 900002717</dd>
+        <dt>NAICS</dt><dd>541511 Custom Computer Programming</dd><dd>541512 Computer Systems Design</dd>
+        <dt>UNSPSC</dt><dd class="light">81112103 Website design<br>81111504 Application programming<br>81111500 Software engineering<br>80101507 IT consultation</dd>
+      </dl>
+
+      <h2>Past performance</h2>
+      <ul>
+        <li><b>Hyper Racer USA:</b> public site, pricing configurator, admin CRM, AI lead pipeline. Live.</li>
+        <li><b>3 Aces Trucking:</b> carrier site with office, driver and broker web apps. Live.</li>
+        <li><b>Safety Net Career Consulting:</b> booking, video sessions, client portal. Live.</li>
+      </ul>
+      <h2>Experience</h2>
+      <ul>
+        <li><b>CPI Card Group:</b> production integrations for more than 50 bank clients under formal change control.</li>
+        <li><b>Caterpillar Financial,</b> AI engineer on staff: AI agents for finance operations and enterprise data applications.</li>
+      </ul>
+
+      <h2>How to buy</h2>
+      <ul>
+        <li>Scoping at no charge.</li>
+        <li>Written scope and quote for the file.</li>
+        <li>Optional monthly care plan after handover.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <span><b>Eris Dothard</b> · (615) 450-0233 · erisdothard@syntraai.tech</span>
+    <span>www.syntraai.tech/government</span>
+  </footer>
+</div>
+</body>
+</html>
