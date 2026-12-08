@@ -57,6 +57,11 @@ export const government = {
     { title: 'Integrations', text: 'Connections to the systems already in place: payments, email, calendars and data exchange standards.' },
     { title: 'Mobile apps', text: 'Phone apps for iOS and Android from one codebase, with a web version.' },
   ] satisfies Point[],
+  heroFacts: [
+    { label: 'Metro Nashville supplier', value: 'No. 900002717' },
+    { label: 'Code, data, accounts', value: "The agency's" },
+    { label: 'Working demos', value: 'Five, live' },
+  ],
   demosTitle: 'Working demonstrations',
   demosLead: 'Built to show an office the system before it buys. Each one runs at its own link on sample data, so a reviewer can click through it instead of reading about it.',
   demos: [
@@ -153,6 +158,7 @@ export const government = {
     { title: 'Metro Nashville supplier', text: 'Registered in Metro iSupplier. Supplier number 900002717.' },
     { title: 'NAICS', text: '541511 Custom Computer Programming Services · 541512 Computer Systems Design Services.' },
     { title: 'UNSPSC', text: '81112103 Website design · 81111504 Application programming · 81111500 Software engineering · 80101507 IT consultation.' },
+    { title: 'Ownership', text: 'Source code, database and accounts are in the agency\'s name from the start.' },
     { title: 'Contact', text: 'Eris Dothard · (615) 450-0233 · erisdothard@syntraai.tech' },
   ] satisfies Point[],
   phone: { display: '(615) 450-0233', href: 'tel:+16154500233' },

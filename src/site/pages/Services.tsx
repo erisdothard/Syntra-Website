@@ -49,6 +49,15 @@ export function Services() {
         </div>
       </section>
 
+      <section className="px-6 md:px-12 lg:px-16 border-t border-border">
+        <div className="max-w-[1400px] mx-auto py-10 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
+          <p className="text-base md:text-lg text-text-secondary">Buying for a public office? Working demos, the capability statement and how agencies buy.</p>
+          <a className="btn-ghost offer-link" href="/government">
+            Public agencies <span aria-hidden>→</span>
+          </a>
+        </div>
+      </section>
+
       <ClosingBand text={start.closing} place="services-closing" />
     </>
   )

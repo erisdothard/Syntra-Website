@@ -488,6 +488,22 @@ textarea.demo-input { min-height: 132px; resize: vertical; }
 a:hover > .site-shot { border-color: rgba(255, 106, 26, 0.45); }
 .site-shot { transition: border-color 0.3s ease; }
 
+/* Government hero: three working demos stacked, the navigator's finished plan in front. */
+.gov-stack { position: relative; display: block; aspect-ratio: 1.36 / 1; }
+.gov-stack__img {
+  position: absolute; left: 0; width: 92%; height: auto; border-radius: 10px;
+  border: 1px solid var(--color-border); background: var(--color-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+/* Each layer behind shows only its header bar above the next one. */
+.gov-stack__back { top: 0; left: 8%; opacity: 0.5; }
+.gov-stack__mid { top: 11%; left: 4%; opacity: 0.8; }
+.gov-stack__front { top: 22%; left: 0; }
+.gov-stack:hover .gov-stack__front { transform: translateY(-6px); border-color: rgba(255, 106, 26, 0.45); }
+.site-facts > div:first-child dd { color: var(--color-text); }
+@media (prefers-reduced-motion: reduce) { .gov-stack__img { transition: none; } }
+
 /* ─── Client quotes ─── */
 /* Reviews: a line lifted from each review shown large, the full words beneath, the build beside it. */
 .review { margin: 0; position: relative; border: 1px solid var(--color-border); border-radius: 14px;

@@ -114,6 +114,8 @@ export function PageHero({
   art = false,
   prices = false,
   compact = false,
+  aside,
+  facts,
   children,
 }: {
   eyebrow: string
@@ -122,19 +124,39 @@ export function PageHero({
   art?: boolean
   prices?: boolean
   compact?: boolean
+  /** Visual for the right half of the hero; the text column narrows to make room. */
+  aside?: ReactNode
+  /** Label-and-value facts on one line, in place of the price strip. */
+  facts?: { label: string; value: string }[]
   children?: ReactNode
 }) {
   return (
     <section className={`site-hero ${art ? 'site-hero--art' : ''} ${compact ? 'site-hero--compact' : ''}`}>
       <div className="relative px-6 md:px-12 lg:px-16">
-        <div className="max-w-[1400px] mx-auto">
-          <p className="mono-label text-accent mb-6">{eyebrow}</p>
-          <h1 className="display text-text max-w-5xl" style={{ fontSize: 'clamp(2.1rem, 5.4vw, 4.6rem)', lineHeight: 1 }}>
-            {headline}
-          </h1>
-          {lead && <p className="mt-8 max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed">{lead}</p>}
-          {children && <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">{children}</div>}
-          {prices && <PriceStrip />}
+        <div className={`max-w-[1400px] mx-auto ${aside ? 'grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-x-14 gap-y-14 items-center' : ''}`}>
+          <div>
+            <p className="mono-label text-accent mb-6">{eyebrow}</p>
+            <h1
+              className="display text-text max-w-5xl"
+              style={{ fontSize: aside ? 'clamp(2.1rem, 4.2vw, 3.9rem)' : 'clamp(2.1rem, 5.4vw, 4.6rem)', lineHeight: 1 }}
+            >
+              {headline}
+            </h1>
+            {lead && <p className="mt-8 max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed">{lead}</p>}
+            {children && <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">{children}</div>}
+            {prices && <PriceStrip />}
+            {facts && (
+              <dl className="site-prices site-facts">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="hud">{f.label}</dt>
+                    <dd className="display text-text">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          {aside}
         </div>
       </div>
       {!art && <div className="site-hero-rule" aria-hidden />}

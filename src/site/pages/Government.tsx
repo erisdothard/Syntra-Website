@@ -14,7 +14,19 @@ export function Government() {
   }
   return (
     <>
-      <PageHero eyebrow={government.eyebrow} headline={government.headline} lead={government.lead} prices>
+      <PageHero
+        eyebrow={government.eyebrow}
+        headline={government.headline}
+        lead={government.lead}
+        facts={government.heroFacts}
+        aside={
+          <a href="#demos" className="gov-stack" aria-label="See the working demonstrations">
+            <img className="gov-stack__img gov-stack__back" src="/img/gov-demo-utility-v3.jpg" alt="" width={1440} height={900} />
+            <img className="gov-stack__img gov-stack__mid" src="/img/gov-demo-sample-city-v3.jpg" alt="" width={1440} height={900} />
+            <img className="gov-stack__img gov-stack__front" src="/img/gov-demo-navigator-v3.jpg" alt="" width={1440} height={900} fetchPriority="high" />
+          </a>
+        }
+      >
         <button type="button" className="btn-primary" onClick={() => requestQuote('government-hero')}>
           <span>Request a quote</span>
           <span aria-hidden>→</span>
@@ -24,11 +36,7 @@ export function Government() {
         </a>
       </PageHero>
 
-      <Band n="01" title={government.buildTitle}>
-        <PointList points={government.build} />
-      </Band>
-
-      <Band n="02" id="demos" title={government.demosTitle}>
+      <Band n="01" id="demos" title={government.demosTitle}>
         <p className="max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed mb-12">{government.demosLead}</p>
         <ul className="grid md:grid-cols-2 gap-x-10 gap-y-14">
           {government.demos.map((d, i) => (
@@ -36,7 +44,7 @@ export function Government() {
               <a href={d.href} target="_blank" rel="noopener noreferrer" className="block group" tabIndex={-1} aria-hidden>
                 <img
                   className="site-shot transition-opacity duration-300 group-hover:opacity-90"
-                  src={`/img/gov-demo-${d.slug}-v1.jpg`}
+                  src={`/img/gov-demo-${d.slug}-v3.jpg`}
                   alt=""
                   width={1440}
                   height={900}
@@ -53,6 +61,10 @@ export function Government() {
             </li>
           ))}
         </ul>
+      </Band>
+
+      <Band n="02" title={government.buildTitle}>
+        <PointList points={government.build} />
       </Band>
 
       <Band n="03" title={government.buyTitle}>
