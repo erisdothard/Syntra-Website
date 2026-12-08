@@ -35,10 +35,10 @@ export const acts: Act[] = [
   {
     n: 2,
     label: 'Stage two · Full power',
-    title: 'All in one place',
-    headline: 'All in one place.',
+    title: 'No more retyping',
+    headline: 'No more retyping.',
     body:
-      'Orders, bookings and customer details land in one system, so your whole team works from the same live record instead of retyping between apps.',
+      'Orders, bookings and customer details land in one system, so your whole team works from the same live record, not five apps.',
     tone: 'data',
     align: 'right',
   },
@@ -48,7 +48,7 @@ export const acts: Act[] = [
     title: 'AI runs the routine',
     headline: 'AI runs the routine.',
     body:
-      'Agents sort inquiries, read documents and draft replies. Your team approves what matters, every action is logged, and the code is yours.',
+      'Agents sort inquiries, read documents and draft replies. Your team approves what matters, and every action is logged.',
     tone: 'hot',
     align: 'left',
   },

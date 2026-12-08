@@ -47,9 +47,12 @@ export function Hero() {
               <SplitWord text="IT." offset={23} />
             </span>
           </h1>
-          <p className="fade-up mt-8 md:mt-10 max-w-xl text-base md:text-lg text-text-secondary leading-relaxed" style={{ '--d': '600ms' } as React.CSSProperties}>
-            Your website and the software your business runs on, built around how you work.
-            You own all of it.
+          <p
+            className="fade-up mt-8 md:mt-10 max-w-xl text-base md:text-lg text-text leading-relaxed text-balance max-md:-mx-3 max-md:px-3 max-md:py-2.5 max-md:rounded-md max-md:bg-[rgba(7,8,12,0.62)]"
+            style={{ '--d': '600ms', textShadow: '0 1px 2px rgba(0,0,0,0.9), 0 2px 18px rgba(0,0,0,0.85)' } as React.CSSProperties}
+          >
+            For businesses that have outgrown off-the-shelf tools: your website and the
+            software your business runs on, built around how you work.
           </p>
           <div className="fade-up mt-8 flex items-center gap-4" style={{ '--d': '760ms' } as React.CSSProperties}>
             <span className="block w-px h-10 bg-white/40 scroll-hint-line" />
