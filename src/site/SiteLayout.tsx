@@ -5,7 +5,7 @@ import { useBlueprint } from './useBlueprint'
 const NAV = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
-  { href: '/blueprint', label: 'Blueprint' },
+  { href: '/blueprint', label: 'How it works' },
 ]
 
 /** Header and footer for the addressed pages: plain links, no scroll choreography, no 3D. */
@@ -39,7 +39,7 @@ export function SiteLayout({ path, children }: { path: string; children: ReactNo
                 ))}
               </ul>
               <button type="button" className="nav-cta" onClick={() => openBlueprint('header')}>
-                Get a Blueprint
+                Start a build
               </button>
             </nav>
           </div>
@@ -186,7 +186,7 @@ export function ClosingBand({ text, place }: { text: string; place: string }) {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <button type="button" className="btn-primary" onClick={() => openBlueprint(place)}>
-            <span>Get a Blueprint</span>
+            <span>Start a build</span>
             <span aria-hidden>→</span>
           </button>
           <a className="btn-ghost" href="mailto:erisdothard@syntraai.tech">

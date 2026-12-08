@@ -14,17 +14,17 @@ const REPLY_LINE = 'Eris reads every request and replies from erisdothard@syntra
 
 export const DEMO_TOPICS = {
   blueprint: {
-    eyebrow: 'Build Blueprint · $1,500',
-    title: 'Get a Blueprint',
-    topic: 'Blueprint request',
-    lead: `A written scope and a fixed price for your build. The $1,500 comes off the build if you go ahead. ${REPLY_LINE}`,
-    placeholder: 'What you sell, how inquiries and quotes are handled today, and the tools involved.',
+    eyebrow: 'Free first conversation',
+    title: 'Start a build',
+    topic: 'Build request',
+    lead: `Tell us what you need built. The first conversation is free, and you get a written plan and a price for the job before any work starts. ${REPLY_LINE}`,
+    placeholder: 'What the business does, what you need built, and the tools you use today.',
   },
   quote: {
     eyebrow: 'Public agencies',
     title: 'Request a quote',
     topic: 'Quote request (public agency)',
-    lead: `Describe the need and you get a written scope and a fixed price by email. ${REPLY_LINE}`,
+    lead: `Describe the need and you get a written scope and a quote by email. ${REPLY_LINE}`,
     placeholder: 'The office, what it needs built or replaced, and any purchasing limits or deadlines that apply.',
   },
   launch: {

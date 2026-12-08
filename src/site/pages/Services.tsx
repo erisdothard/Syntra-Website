@@ -10,7 +10,7 @@ export function Services() {
     <>
       <PageHero eyebrow={servicesPage.eyebrow} headline={servicesPage.headline} lead={servicesPage.lead} prices>
         <button type="button" className="btn-primary" onClick={() => openBlueprint('services-hero')}>
-          <span>Get a Blueprint</span>
+          <span>Start a build</span>
           <span aria-hidden>→</span>
         </button>
         <a className="btn-ghost" href="/work">
@@ -44,7 +44,7 @@ export function Services() {
 
       <section className="px-6 md:px-12 lg:px-16 border-t border-border">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24">
-          <p className="mono-label text-accent mb-10">What it costs</p>
+          <p className="mono-label text-accent mb-10">How a build works</p>
           <OfferGrid onBlueprint={() => openBlueprint('services-pricing')} />
         </div>
       </section>

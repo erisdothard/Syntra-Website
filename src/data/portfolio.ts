@@ -264,16 +264,16 @@ export const experience: Experience[] = [
 
 export const services: Service[] = [
   {
-    title: 'Sites and portals',
-    desc: 'The public site your customers see, built around how you sell: pricing configurators, booking and ordering, storefronts, customer portals. On your domain, in your hosting account, with the backend and database behind it. We build new, rebuild what has outgrown its platform, or extend what you already run.',
+    title: 'Websites',
+    desc: 'The site your customers see, built around how you sell: booking, ordering, storefronts, pricing tools and client logins. On your domain, in your hosting account, with the back end behind it. New builds, rebuilds of sites that have outgrown their platform, or additions to what you run.',
   },
   {
-    title: 'CRMs and admin panels',
-    desc: 'The back office behind that site or inside the app you already run. Leads, customers, deals, orders, inventory and your live site content, worked from one screen, with a log of every change. Shaped to your pipeline, and connected to the accounting, payment and email tools you already use.',
+    title: 'The software your team runs on',
+    desc: 'The back office behind the site, or the app your team works in all day: customers, orders, jobs, inventory, scheduling and records in one place, with a log of every change. Shaped to how you work and connected to the accounting, payment and email tools you already use.',
   },
   {
-    title: 'Agents inside the CRM',
-    desc: 'AI agents that work inside your own system: researching and scoring each lead, drafting the follow-up, reading documents, answering routine customer questions. Every action is logged with its cost, a person reviews wherever it matters, and the whole thing runs on accounts you hold.',
+    title: 'AI on the routine work',
+    desc: 'AI agents that work inside your own system: sorting inquiries, researching leads, reading documents, drafting replies, answering routine questions. Every action is logged with its cost, a person approves wherever it matters, and it all runs on accounts you hold.',
   },
 ]
 
@@ -312,27 +312,27 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
-/* ── Offers and prices (single source of truth for every price on the site) ── */
+/* ── How a build is bought (single source of truth: the price is quoted per job, never listed) ── */
 
 export const buyerLine = 'For businesses that have outgrown off-the-shelf tools.'
 
 export const offers: Offer[] = [
   {
-    name: 'Build Blueprint',
-    price: '$1,500',
-    note: 'Credited to the build',
-    desc: 'We map how you sell today, what the site, the CRM and the agents have to do, and what they connect to. You get a written scope and a fixed price for the build. The $1,500 comes off that price if you go ahead.',
+    name: 'First conversation',
+    price: 'Free',
+    note: 'No charge to scope the job',
+    desc: 'Tell us what you need: a website, the software behind it, or both. We map what it has to do, who uses it and what it connects to, then send a written plan and a price for that job.',
   },
   {
     name: 'The build',
-    price: 'From $10,000',
-    note: 'Full system from $30,000',
-    desc: 'A site, a CRM, or the full system: the site customers see, the CRM the team works in and the agents inside it. Fixed price, set by the Blueprint. The code, the database and the accounts are yours.',
+    price: 'Priced per job',
+    note: 'Plan and price before work starts',
+    desc: 'A website, a full back end or anything between, built to the written plan. It goes live on your domain and in your accounts. The code, the database and the accounts are yours.',
   },
   {
     name: 'Care plan',
-    price: 'From $500/mo',
-    note: 'Optional, after handover',
+    price: 'Optional',
+    note: 'Monthly, after handover',
     desc: 'Changes, new features, monitoring and agent tuning from the people who built it. Whether you take it or not, the system stays yours.',
   },
 ]

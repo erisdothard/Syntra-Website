@@ -1,13 +1,13 @@
 import { offers, type Offer } from '../data/portfolio'
 
 /**
- * The three things a buyer can say yes to, with prices. Used on the home page and
+ * The three steps a buyer can say yes to. The price is quoted per job, never listed. Used on the home page and
  * on the addressed pages; copy and numbers come from `offers`, never from here.
  */
 export function OfferGrid({
   onBlueprint,
   items = offers,
-  cta = 'Get a Blueprint',
+  cta = 'Start a build',
 }: {
   onBlueprint: () => void
   items?: Offer[]

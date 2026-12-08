@@ -21,30 +21,30 @@ export const pages: PageMeta[] = [
   {
     path: '/start',
     key: 'start',
-    title: 'Site, CRM and AI agents built as one system | Syntra AI',
+    title: 'Your website and the software your business runs on | Syntra AI',
     description:
-      'For businesses that have outgrown off-the-shelf tools. Syntra AI builds the site, the CRM behind it and the agents inside it. Builds from $10,000, starting with a $1,500 Blueprint.',
+      'For businesses that have outgrown off-the-shelf tools. Syntra AI builds your website and the software your business runs on, with AI on the routine work. The first conversation is free.',
   },
   {
     path: '/government',
     key: 'government',
     title: 'Software for public agencies: websites, portals and internal systems | Syntra AI',
     description:
-      'Syntra AI builds websites, portals, internal tools and supervised AI assistance for public offices in Tennessee and beyond. Written fixed-price quotes, published prices, and full ownership by the agency.',
+      'Syntra AI builds websites, portals, internal tools and supervised AI assistance for public offices in Tennessee and beyond. Written quotes for each scope, and full ownership by the agency.',
   },
   {
     path: '/blueprint',
     key: 'blueprint',
-    title: 'Build Blueprint: a written scope and a fixed price, $1,500 | Syntra AI',
+    title: 'How a build works: a free first conversation, then a plan and a price | Syntra AI',
     description:
-      'The Build Blueprint maps how you sell today and what the site, the CRM and the agents have to do. You get a written scope and a fixed price for the build. $1,500, credited to the build.',
+      'How a Syntra AI build works: a free first conversation, a written plan and a price for your job before any work starts, then the build, handed over and owned by you.',
   },
   {
     path: '/services',
     key: 'services',
-    title: 'Sites and portals, CRMs and admin panels, AI agents | Syntra AI',
+    title: 'Websites, business software and AI on the routine work | Syntra AI',
     description:
-      'What Syntra AI builds: the public site and customer portals, the CRM and admin panel behind them, and AI agents that work inside the CRM. Fixed price, fully owned by you.',
+      'What Syntra AI builds: the website your customers see, the software your team runs on, and AI agents that take the routine work. Priced per job, fully owned by you.',
   },
   {
     path: '/work',

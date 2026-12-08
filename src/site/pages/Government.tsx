@@ -70,7 +70,7 @@ export function Government() {
 
       <section id="pricing" className="px-6 md:px-12 lg:px-16 border-t border-border scroll-mt-24">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24">
-          <p className="mono-label text-accent mb-10">Published prices</p>
+          <p className="mono-label text-accent mb-10">How pricing works</p>
           <OfferGrid items={government.offers} cta="Request a quote" onBlueprint={() => requestQuote('government-pricing')} />
         </div>
       </section>

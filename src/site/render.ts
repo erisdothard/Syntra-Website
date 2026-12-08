@@ -24,7 +24,7 @@ const ORGANIZATION = {
   url: `${SITE_ORIGIN}/`,
   email: 'erisdothard@syntraai.tech',
   description:
-    'Syntra AI builds the site customers see, the CRM the team works in and the AI agents inside it, as one system the client owns.',
+    'Syntra AI builds websites and the software businesses run on, with AI on the routine work, as one system the client owns.',
   address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', addressCountry: 'US' },
   areaServed: 'US',
 }

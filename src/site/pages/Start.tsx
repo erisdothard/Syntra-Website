@@ -22,11 +22,11 @@ export function Start() {
         prices
       >
         <button type="button" className="btn-primary" onClick={() => openBlueprint('start-hero')}>
-          <span>Get a Blueprint</span>
+          <span>Start a build</span>
           <span aria-hidden>→</span>
         </button>
         <a className="btn-ghost" href="#pricing">
-          See the prices <span aria-hidden>↓</span>
+          How a build works <span aria-hidden>↓</span>
         </a>
       </PageHero>
 
@@ -71,9 +71,9 @@ export function Start() {
 
       <section id="pricing" className="px-6 md:px-12 lg:px-16 border-t border-border scroll-mt-24">
         <div className="max-w-[1400px] mx-auto py-16 md:py-24">
-          <p className="mono-label text-accent mb-5">What it costs</p>
+          <p className="mono-label text-accent mb-5">How a build works</p>
           <h2 className="display text-text max-w-3xl" style={{ fontSize: 'clamp(1.7rem, 3.6vw, 3rem)', lineHeight: 1.1 }}>
-            Start with a Blueprint. Know the price before you commit to the build.
+            The first conversation is free. You see the plan and the price before any work starts.
           </h2>
           <div className="mt-12">
             <OfferGrid onBlueprint={() => openBlueprint('start-pricing')} />

@@ -64,14 +64,14 @@ export function Navbar({ onTabOpen }: NavbarProps) {
               <li key={t}><button onClick={() => handleTab(t)} className={link}>{t}</button></li>
             ))}
             <li><a href="#contact" onClick={handleContact} className={link}>Contact</a></li>
-            <li><button type="button" onClick={handleBlueprint} className="nav-cta">Get a Blueprint</button></li>
+            <li><button type="button" onClick={handleBlueprint} className="nav-cta">Start a build</button></li>
           </ul>
 
           {/* The wrapper carries the breakpoint: .nav-cta sets its own display, which
               would outrank a `hidden` utility placed on the button itself. */}
           <div className="md:hidden ml-auto mr-2">
             <button type="button" onClick={handleBlueprint} className="nav-cta">
-              Blueprint
+              Start a build
             </button>
           </div>
           <button

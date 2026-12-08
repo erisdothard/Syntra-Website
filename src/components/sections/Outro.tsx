@@ -7,9 +7,17 @@ import { DEMO_TOPICS, useDemoRequest } from '../demo-request/context'
 
 /* What gets built, in the buyer's words. The stack lives in the Portfolio and About tabs. */
 const marquee = [
-  'Websites', 'Pricing configurators', 'Customer portals', 'Booking and ordering', 'CRMs',
+  'Websites', 'Pricing configurators', 'Client logins', 'Booking and ordering', 'CRMs',
   'Admin panels', 'Lead research', 'Follow-up drafts', 'Document reading', 'Payments',
   'Live GPS tracking', 'Voice agents',
+]
+
+/* Client names for the row under the launch, linked to their live sites. */
+const clientRow = [
+  { name: 'Hyper Racer USA', href: 'https://www.hyperracerusa.com' },
+  { name: '3 Aces Trucking', href: 'https://www.3acestruckinginc.com' },
+  { name: 'Safety Net Career Consulting', href: 'https://www.safetynetconsulting.org' },
+  { name: 'UBM Group', href: 'https://www.ubmgroupllc.com' },
 ]
 
 interface Props {
@@ -31,6 +39,29 @@ export function Outro({ onTabOpen }: Props) {
         style={{ background: 'linear-gradient(180deg, transparent, var(--color-void))' }}
       />
       <div style={{ background: 'var(--color-void)' }}>
+        {/* Client row — the first thing after the rocket lands, so the three
+            promises are backed by names before anything else. Real clients with
+            live sites only; our own products stay in the proof strip below. */}
+        <div className="px-6 md:px-12 lg:px-16 pt-16 md:pt-20">
+          <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row md:items-baseline gap-4 md:gap-10 border-b border-border pb-8">
+            <p className="mono-label text-accent shrink-0">Built for</p>
+            <ul className="flex flex-wrap gap-x-10 gap-y-3">
+              {clientRow.map((c) => (
+                <li key={c.name}>
+                  <a
+                    className="display text-text-secondary hover:text-text transition-colors text-base md:text-lg"
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
         {/* Ownership band — closes the launch sequence, directly under Act 03.
             No bottom border: the marquee's border-y supplies the rule. */}
         <div className="px-6 md:px-12 lg:px-16 pt-20 pb-16 md:pt-24 md:pb-20">
@@ -101,13 +132,13 @@ export function Outro({ onTabOpen }: Props) {
           </div>
         </div>
 
-        {/* What it costs — the first step and the prices, in the open. Copy and
-            numbers come from `offers` so no price is ever typed into a component. */}
+        {/* How a build works: the steps, in the open. Copy comes from `offers`;
+            the price is quoted per job, so no figure is listed. */}
         <div className="px-6 md:px-12 lg:px-16 pt-24 md:pt-32">
           <div className="max-w-[1400px] mx-auto">
-            <p className="mono-label text-accent mb-5">What it costs</p>
+            <p className="mono-label text-accent mb-5">How a build works</p>
             <h2 className="display text-text max-w-3xl" style={{ fontSize: 'clamp(1.7rem, 3.6vw, 3rem)', lineHeight: 1.1 }}>
-              Start with a Blueprint. Know the price before you commit to the build.
+              The first conversation is free. You see the plan and the price before any work starts.
             </h2>
             <div className="mt-12">
               <OfferGrid onBlueprint={() => openBlueprint('pricing')} />
@@ -120,21 +151,18 @@ export function Outro({ onTabOpen }: Props) {
           <div className="max-w-[1400px] mx-auto grid lg:grid-cols-[1.3fr_1fr] gap-16 items-end">
             <div>
               <p className="mono-label mb-6 text-accent">Start here</p>
-              <h2 className="display text-text" style={{ fontSize: 'clamp(2.8rem, 8vw, 7.5rem)' }}>
-                Ready for<br />liftoff?
+              <h2 className="display text-text" style={{ fontSize: 'clamp(2.4rem, 5vw, 4.6rem)', lineHeight: 1.02 }}>
+                Tell us what<br />you need built.
               </h2>
               <p className="mt-8 max-w-lg text-text-secondary text-base md:text-lg leading-relaxed">
-                {buyerLine} Tell us what you need built. We build the whole rocket,
-                fly it with you, and hand it over. You own it outright.
+                {buyerLine} The first conversation is free. You see the plan and the
+                price before work starts, and you own all of it.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <MagneticButton onClick={() => openBlueprint('contact')}>
-                  <span>Get a Blueprint</span>
+                  <span>Start a build</span>
                   <span aria-hidden>→</span>
                 </MagneticButton>
-                <button className="btn-ghost" onClick={() => requestDemo(DEMO_TOPICS.launch)}>
-                  Start a build <span aria-hidden>→</span>
-                </button>
                 <button className="btn-ghost" onClick={() => onTabOpen('portfolio')}>
                   See shipped work <span aria-hidden>↗</span>
                 </button>
@@ -169,7 +197,7 @@ export function Outro({ onTabOpen }: Props) {
               <button className="btn-ghost" onClick={() => onTabOpen('services')}>Services</button>
               <button className="btn-ghost" onClick={() => onTabOpen('about')}>About</button>
               <a className="btn-ghost" href="/work">Case studies</a>
-              <a className="btn-ghost" href="/blueprint">Blueprint</a>
+              <a className="btn-ghost" href="/blueprint">How a build works</a>
               <a className="btn-ghost" href="mailto:erisdothard@syntraai.tech">erisdothard@syntraai.tech</a>
             </div>
             <div className="flex gap-6">

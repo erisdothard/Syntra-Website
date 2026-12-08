@@ -10,7 +10,7 @@ export function Blueprint() {
     <>
       <PageHero eyebrow={blueprint.eyebrow} headline={blueprint.headline} lead={offer.desc}>
         <button type="button" className="btn-primary" onClick={() => openBlueprint('blueprint-hero')}>
-          <span>Get a Blueprint</span>
+          <span>Start a build</span>
           <span aria-hidden>→</span>
         </button>
         <p className="flex items-baseline gap-4">

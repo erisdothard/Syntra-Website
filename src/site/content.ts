@@ -12,8 +12,8 @@ export interface Point {
 
 export const start = {
   eyebrow: 'Syntra AI · Nashville, TN',
-  headline: 'Your site, your CRM and the agents inside it. One system, built around how you sell.',
-  lead: 'Every inquiry lands in the CRM as a lead. Quotes come from your real prices and stock. An agent researches and scores each lead and drafts the reply for your team to send. Built for you, handed over, and yours outright.',
+  headline: 'Your website and the software your business runs on.',
+  lead: 'A website, a full back end or anything between. AI takes the routine work inside it, and your team approves what matters. You see the plan and the price before work starts, and you own all of it.',
   problemsTitle: 'What usually breaks first',
   problems: [
     {
@@ -30,7 +30,7 @@ export const start = {
     },
   ] satisfies Point[],
   proofTitle: 'Built and running',
-  closing: 'Tell us how you sell today. You get a written scope and a fixed price before you commit to anything larger.',
+  closing: 'Tell us what you need built. The first conversation is free, and you see the plan and the price before any work starts.',
 }
 
 export const founder = {
@@ -46,7 +46,7 @@ export const founder = {
 
 export const government = {
   eyebrow: 'For public agencies',
-  headline: 'Websites, applications and internal systems for public offices. Fixed price, in writing, and owned by the agency.',
+  headline: 'Websites, applications and internal systems for public offices. Quoted in writing, and owned by the agency.',
   lead: 'Syntra AI is a Nashville software consultancy. One senior developer scopes the work, builds it and hands it over, with the code, the database and the accounts in the agency\'s name.',
   buildTitle: 'What we build for an office',
   build: [
@@ -59,8 +59,8 @@ export const government = {
   ] satisfies Point[],
   buyTitle: 'How an office buys',
   buy: [
-    { title: 'A written, fixed-price quote', text: 'Send the need. You get a written scope and one fixed price for it, ready for the file.' },
-    { title: 'Published prices', text: 'A scoping Blueprint is $1,500 and is credited to the build. Builds start at $10,000. The figures are on this page.' },
+    { title: 'A written quote', text: 'Send the need. You get a written scope and a price for it, ready for the file.' },
+    { title: 'Priced to the scope', text: 'Each request is quoted on its own scope, so the office pays for the work it actually needs.' },
     { title: 'Everything in writing', text: 'Scope, changes, handover and support are documented, so there is a record of every decision.' },
     { title: 'The agency owns it', text: 'Source code, database and accounts are the agency\'s from the start. Any developer can take it over.' },
   ] satisfies Point[],
@@ -82,21 +82,21 @@ export const government = {
   enterpriseNote: 'Eris Dothard built these as an AI engineer on staff at Caterpillar Financial. They are internal systems and cannot be shown, linked or demonstrated. Caterpillar is not a Syntra client. They are listed to show the kind of system an office can ask for.',
   offers: [
     {
-      name: 'Scoping Blueprint',
-      price: '$1,500',
-      note: 'Credited to the build',
-      desc: 'We document how the office works today, what the system has to do, who uses it and what it connects to. The office receives a written scope and a fixed price. The $1,500 comes off that price if the build goes ahead.',
+      name: 'Scoping',
+      price: 'No charge',
+      note: 'Before any commitment',
+      desc: 'We document how the office works today, what the system has to do, who uses it and what it connects to. The office receives a written scope and a quote for it.',
     },
     {
       name: 'The build',
-      price: 'From $10,000',
-      note: 'Full system from $30,000',
-      desc: 'A website, a portal, an internal tool, or all of them as one system. Fixed price, set in the written scope. The code, the database and the accounts belong to the agency.',
+      price: 'Quoted per scope',
+      note: 'Written quote for the file',
+      desc: 'A website, a portal, an internal tool, or all of them as one system, priced in the written quote. The code, the database and the accounts belong to the agency.',
     },
     {
       name: 'Care plan',
-      price: 'From $500/mo',
-      note: 'Optional, after handover',
+      price: 'Optional',
+      note: 'Monthly, after handover',
       desc: 'Changes, new features and monitoring from the developer who built it. With or without it, the system stays the agency\'s.',
     },
   ] satisfies Offer[],
@@ -116,34 +116,34 @@ export const government = {
     { title: 'Contact', text: 'Eris Dothard · (615) 450-0233 · erisdothard@syntraai.tech' },
   ] satisfies Point[],
   phone: { display: '(615) 450-0233', href: 'tel:+16154500233' },
-  closing: 'Send the need in a few lines. You get a written scope and a fixed price.',
+  closing: 'Send the need in a few lines. You get a written scope and a quote.',
 }
 
 export const blueprint = {
-  eyebrow: 'The first step',
-  headline: 'The Build Blueprint.',
+  eyebrow: 'The first step is free',
+  headline: 'How a build works.',
   looksAtTitle: 'What we look at',
   looksAt: [
-    { title: 'How inquiries arrive', text: 'Forms, phone, email, referrals, events. Where each one goes and who picks it up.' },
-    { title: 'How a quote gets made', text: 'Where prices, options and stock live, and who can change them.' },
-    { title: 'What the team runs on', text: 'The site platform, the spreadsheets, and the accounting, payment and email tools already in place.' },
-    { title: 'What staff need to edit', text: 'The pages, listings and prices your own people should be able to change without a developer.' },
-    { title: 'Where an agent can take work', text: 'Lead research and scoring, reply drafts, document reading, routine customer questions.' },
+    { title: 'What it has to do', text: 'The job the website or the software takes on, from a single site to a full back end.' },
+    { title: 'Who uses it', text: 'Your customers, your staff, your partners, and what each of them needs to see and change.' },
+    { title: 'What the team runs on today', text: 'The site platform, the spreadsheets, and the accounting, payment and email tools already in place.' },
+    { title: 'What it connects to', text: 'The systems it has to read from or write to, so nothing gets typed twice.' },
+    { title: 'Where AI can take work', text: 'Sorting inquiries, reading documents, drafting replies, answering routine questions.' },
   ] satisfies Point[],
   receiveTitle: 'What you receive',
   receive: [
-    { title: 'A written scope', text: 'The pages, the CRM sections, the agents and the integrations, described so anyone can check them off.' },
-    { title: 'A fixed price for the build', text: 'One number for the scope as written. The $1,500 comes off it if you go ahead.' },
+    { title: 'A written plan', text: 'What gets built, who uses it and what it connects to, described so anyone can check it off.' },
+    { title: 'A price for the job', text: 'One number for the plan as written, before any work starts.' },
     { title: 'The list of accounts you will hold', text: 'Domain, hosting, database and AI provider, all in your name from the start.' },
-    { title: 'The scope to keep', text: 'It is yours whether or not Syntra builds it.' },
+    { title: 'The plan to keep', text: 'It is yours whether or not Syntra builds it.' },
   ] satisfies Point[],
-  closing: 'Send a few lines about your business and how you sell. Eris replies with next steps.',
+  closing: 'Send a few lines about your business and what you need built. Eris replies with next steps.',
 }
 
 export const servicesPage = {
   eyebrow: 'What we build',
-  headline: 'The site, the CRM behind it and the agents inside it.',
-  lead: 'Three parts of one system. Take one, or take all three built to work together.',
+  headline: 'Your website and the software your business runs on.',
+  lead: 'Take one part, or the whole system built to work together, with AI on the routine work.',
   ownershipTitle: 'You own all of it',
   ownership: [
     { title: 'The code', text: 'In a repository you hold, readable by any developer you hire after us.' },
@@ -152,7 +152,7 @@ export const servicesPage = {
   ] satisfies Point[],
   howTitle: 'How a build runs',
   how: [
-    { title: 'Blueprint', text: 'A written scope and a fixed price.' },
+    { title: 'Plan', text: 'A written plan and a price for your job. The first conversation is free.' },
     { title: 'Build', text: 'Built against the scope, with a working version you can click through as it grows.' },
     { title: 'Handover', text: 'Live on your domain, in your accounts, with your team shown how to run it.' },
     { title: 'Care plan', text: 'Optional. Changes, new features and agent tuning from the people who built it.' },
