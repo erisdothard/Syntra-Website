@@ -1,9 +1,10 @@
 import { DemoRequestProvider } from '../components/demo-request/DemoRequestProvider'
-import { findCaseStudy } from './content'
+import { findCaseStudy, findServiceDetail } from './content'
 import type { PageMeta } from './pages'
 import { SiteLayout } from './SiteLayout'
 import { Blueprint } from './pages/Blueprint'
 import { Government } from './pages/Government'
+import { ServiceDetail } from './pages/ServiceDetail'
 import { Services } from './pages/Services'
 import { Start } from './pages/Start'
 import { CaseStudy, Work } from './pages/Work'
@@ -20,6 +21,11 @@ function PageBody({ page }: { page: PageMeta }) {
       return <Services />
     case 'work':
       return <Work />
+    case 'service': {
+      const detail = findServiceDetail(page.slug)
+      if (!detail) throw new Error(`No service page for slug "${page.slug}"`)
+      return <ServiceDetail detail={detail} />
+    }
     case 'case': {
       const study = findCaseStudy(page.slug)
       if (!study) throw new Error(`No case study for slug "${page.slug}"`)

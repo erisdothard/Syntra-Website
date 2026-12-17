@@ -2,7 +2,7 @@
  * Runs after `vite build`. Renders every addressed page (src/site/pages.ts) to
  * HTML and writes dist/<path>/index.html, so the text is in the response a crawler
  * or a link preview receives, not assembled later by JavaScript. Also writes
- * dist/sitemap.xml. The home page keeps the built index.html untouched.
+ * dist/sitemap.xml. The home page keeps its own head and gets its markup written in as well.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -39,10 +39,14 @@ function headFor(page, ogImage) {
 
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'warn' })
 try {
-  const { renderAll, SITE_ORIGIN } = await vite.ssrLoadModule('/src/site/render.ts')
+  const { renderAll, renderHome, SITE_ORIGIN } = await vite.ssrLoadModule('/src/site/render.ts')
   const template = await readFile(join(dist, 'index.html'), 'utf8')
   if (!template.includes(ROOT_MARKER)) throw new Error(`prerender: ${ROOT_MARKER} not found in dist/index.html`)
   if (!HEAD_BLOCK.test(template)) throw new Error('prerender: <!--page-head--> block not found in dist/index.html')
+
+  // The home page: same head, with its markup in place. The browser renders over it
+  // (src/main.tsx uses createRoot there), so this is what a crawler or a preview reads.
+  await writeFile(join(dist, 'index.html'), template.replace(ROOT_MARKER, () => `<div id="root">${renderHome()}</div>`))
 
   const ogImage = `${SITE_ORIGIN}/img/og-v1.jpg`
   const rendered = renderAll()

@@ -6,12 +6,12 @@
 
 export const SITE_ORIGIN = 'https://www.syntraai.tech'
 
-export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government'
+export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government' | 'service'
 
 export interface PageMeta {
   path: string
   key: PageKey
-  /** Case-study slug, for key === 'case'. */
+  /** Case-study slug for key === 'case'; service slug for key === 'service'. */
   slug?: string
   title: string
   description: string
@@ -45,6 +45,30 @@ export const pages: PageMeta[] = [
     title: 'Websites, business software and AI on the routine work | Syntra AI',
     description:
       'What Syntra AI builds: the website your customers see, the software your team runs on, and AI agents that take the routine work. Priced per job, fully owned by you.',
+  },
+  {
+    path: '/services/websites',
+    key: 'service',
+    slug: 'websites',
+    title: 'Custom website design and development in Nashville | Syntra AI',
+    description:
+      'Custom websites from Syntra AI in Nashville: pricing configurators, booking, client portals, payments and an admin panel you edit the live site from. On your domain, in your accounts, owned by you.',
+  },
+  {
+    path: '/services/business-software',
+    key: 'service',
+    slug: 'business-software',
+    title: 'Custom business software, CRM and web application development | Syntra AI',
+    description:
+      'Custom CRMs, internal tools and multi-role web applications from Syntra AI: customers, orders, inventory, documents and billing in one system, connected to the tools you already use and owned by you.',
+  },
+  {
+    path: '/services/ai-automation',
+    key: 'service',
+    slug: 'ai-automation',
+    title: 'AI automation and AI agents for business workflows | Syntra AI',
+    description:
+      'AI agents from Syntra AI that research leads, read documents and draft replies inside your own system. Every action is logged with its cost, and a person approves wherever it matters.',
   },
   {
     path: '/work',

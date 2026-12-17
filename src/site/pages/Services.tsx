@@ -1,6 +1,6 @@
 import { services } from '../../data/portfolio'
 import { OfferGrid } from '../../components/OfferGrid'
-import { servicesPage, start } from '../content'
+import { serviceDetails, servicesPage, start } from '../content'
 import { Band, ClosingBand, PageHero, PointList } from '../SiteLayout'
 import { useBlueprint } from '../useBlueprint'
 
@@ -28,6 +28,9 @@ export function Services() {
                   {s.title}
                 </h2>
                 <p className="mt-6 max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed">{s.desc}</p>
+                <a className="btn-ghost offer-link mt-6 inline-flex" href={`/services/${serviceDetails[i].slug}`}>
+                  What goes into it, and the builds that show it <span aria-hidden>→</span>
+                </a>
               </div>
             </li>
           ))}

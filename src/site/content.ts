@@ -205,6 +205,81 @@ export const servicesPage = {
   ] satisfies Point[],
 }
 
+export interface ServiceDetail {
+  slug: string
+  /** Index into `services` in data/portfolio.ts, for the description. */
+  service: 0 | 1 | 2
+  eyebrow: string
+  headline: string
+  includesTitle: string
+  includes: Point[]
+  /** Case-study slugs shown as proof, each with the part of that build that applies. */
+  proof: { slug: string; text: string }[]
+}
+
+/** One page per service on /services. Every line restates something a linked case study shows. */
+export const serviceDetails: ServiceDetail[] = [
+  {
+    slug: 'websites',
+    service: 0,
+    eyebrow: 'Custom website design and development · Nashville',
+    headline: 'A website built around how you sell.',
+    includesTitle: 'What goes into it',
+    includes: [
+      { title: 'Pricing and ordering', text: 'Pricing configurators, storefronts, deposits and payments through Stripe.' },
+      { title: 'Booking and client logins', text: 'Visitors book from the public site, and each client signs in to a portal that holds their own records.' },
+      { title: 'Content you change yourself', text: 'An admin panel that edits the live site, so a new page or a new price does not need a developer.' },
+      { title: 'Maps, galleries and motion', text: 'Dealer and location maps, inventory, video, and scroll-driven 3D where the brand calls for it.' },
+    ],
+    proof: [
+      { slug: 'hyper-racer', text: 'Rebuilt from Wix: pricing configurator, live inventory, a map of the dealer network, and a CRM the client edits the site from.' },
+      { slug: 'safety-net', text: 'Public site with online booking and a client portal with video session rooms.' },
+      { slug: '3-aces-trucking', text: 'Carrier site with office, driver and broker web apps behind it.' },
+      { slug: 'cvz-tv', text: 'A designer\'s portfolio you operate like a television, with 47 pieces moved over from Wix.' },
+    ],
+  },
+  {
+    slug: 'business-software',
+    service: 1,
+    eyebrow: 'Custom business software, CRMs and web applications',
+    headline: 'The software your team runs the business from.',
+    includesTitle: 'What goes into it',
+    includes: [
+      { title: 'A CRM shaped to your work', text: 'Leads, deals, customers, inventory, pricing, calendar and tasks in one place, with a synced Outlook or Gmail inbox beside each record.' },
+      { title: 'A workspace for each role', text: 'Office staff, field staff, customers and partners each sign in to their own view of the same data.' },
+      { title: 'Documents, tracking and billing', text: 'Paperwork uploaded against the job it belongs to, live GPS tracking, invoicing and subscriptions.' },
+      { title: 'Connected to what you already use', text: 'Integrations with payment, email, calendar and mapping services, and with the systems you already run.' },
+    ],
+    proof: [
+      { slug: 'hyper-racer', text: 'A 19-section CRM that runs the distributor\'s leads, customers, deals, inventory and pricing.' },
+      { slug: 'launch-control', text: 'A CRM with synced mailboxes, campaigns, a lead finder and an operations board.' },
+      { slug: 'dispatchrelay', text: 'A freight dispatch platform for carriers, brokers, shippers and drivers, with live GPS and billing.' },
+      { slug: '3-aces-trucking', text: 'Office, driver and broker web apps with documents on every load.' },
+    ],
+  },
+  {
+    slug: 'ai-automation',
+    service: 2,
+    eyebrow: 'AI automation and AI agents',
+    headline: 'AI agents on the routine work, with your people in charge.',
+    includesTitle: 'What goes into it',
+    includes: [
+      { title: 'Lead research and scoring', text: 'Agents find prospects, read their sites and score each one against a fixed set of factors, so a lead arrives already researched.' },
+      { title: 'Drafts ready to send', text: 'Replies and outreach are drafted for a person to approve. Nothing leaves without that approval where it matters.' },
+      { title: 'Documents read for you', text: 'Agents read incoming documents and pages and pull out the fields your team would otherwise type in.' },
+      { title: 'Logged, costed and tested', text: 'Every agent action is logged with its cost, an operations board shows what each agent did, and an evaluation suite tests the agents.' },
+    ],
+    proof: [
+      { slug: 'hyper-racer', text: 'An agent pipeline that researches and scores every lead before the first call.' },
+      { slug: 'launch-control', text: 'A lead finder and supervised outreach agents, with a board showing what each one did.' },
+    ],
+  },
+]
+
+export function findServiceDetail(slug: string | undefined): ServiceDetail | undefined {
+  return serviceDetails.find((d) => d.slug === slug)
+}
+
 export const workPage = {
   eyebrow: 'Shipped work',
   headline: 'Systems in production, with the link to prove it.',

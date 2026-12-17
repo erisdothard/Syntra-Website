@@ -1,9 +1,11 @@
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { offers } from '../data/portfolio'
+import { findServiceDetail } from './content'
 import { SITE_ORIGIN, pages } from './pages'
 import type { PageMeta } from './pages'
 import { SiteApp } from './SiteApp'
+import App from '../App'
 
 /** Build-time only: loaded by scripts/prerender.mjs through Vite, never by the browser. */
 
@@ -44,6 +46,23 @@ function jsonLdFor(page: PageMeta): object[] {
     url: `${SITE_ORIGIN}${page.path}`,
     isPartOf: { '@id': `${SITE_ORIGIN}/#organization` },
   }
+  if (page.key === 'service') {
+    const detail = findServiceDetail(page.slug)
+    if (!detail) return [ORGANIZATION, webPage]
+    return [
+      ORGANIZATION,
+      webPage,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: detail.eyebrow.split(' · ')[0],
+        description: page.description,
+        url: `${SITE_ORIGIN}${page.path}`,
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
+        areaServed: 'US',
+      },
+    ]
+  }
   if (page.key !== 'blueprint') return [ORGANIZATION, webPage]
   const amount = plainAmount(offers[0].price)
   const service = {
@@ -66,6 +85,11 @@ export function renderAll(): RenderedPage[] {
     html: renderToString(createElement(SiteApp, { page })),
     jsonLd: jsonLdFor(page),
   }))
+}
+
+/** The home page's markup, so its headline and copy are in the HTML response too. */
+export function renderHome(): string {
+  return renderToString(createElement(App))
 }
 
 export { SITE_ORIGIN }
