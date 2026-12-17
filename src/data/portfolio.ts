@@ -171,6 +171,15 @@ export const projects: Project[] = [
       'A site for Nashville producer and DJ Ken Sable, built as a home-video disc menu: Play, Scene Selection, Special Features and Credits, with a radio player and a press kit.',
     live: 'https://ken-sable-seven.vercel.app',
   },
+  {
+    title: 'Sam Shoyer',
+    tag: 'Artist Site',
+    stack: 'HTML · CSS · JavaScript · Web Audio · Vercel',
+    featured: false,
+    description:
+      'A site for Colorado multi-instrumentalist and live-loop performer Sam Shoyer, with a six-layer loop station you play in the browser, his shows, his four sets and a lessons page.',
+    live: 'https://sam-shoyer.vercel.app',
+  },
 ]
 
 /* ── Experience ── */

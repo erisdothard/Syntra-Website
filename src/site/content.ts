@@ -111,7 +111,7 @@ export const government = {
   experienceTitle: 'Experience behind the work',
   experience: [
     { title: 'Regulated banking', text: 'Production integrations for 50+ bank clients at CPI Card Group, shipped under formal change control.' },
-    { title: 'Ten systems in production', text: 'Sites, platforms, CRMs and apps for private clients, listed further down with their write-ups.' },
+    { title: 'Eleven systems in production', text: 'Sites, platforms, CRMs and apps for private clients, listed further down with their write-ups.' },
   ] satisfies Point[],
   workTitle: 'Also in production, for private clients',
   enterpriseTitle: 'Enterprise finance systems, from a staff role',
@@ -236,6 +236,7 @@ export const serviceDetails: ServiceDetail[] = [
       { slug: 'safety-net', text: 'Public site with online booking and a client portal with video session rooms.' },
       { slug: '3-aces-trucking', text: 'Carrier site with office, driver and broker web apps behind it.' },
       { slug: 'cvz-tv', text: 'A designer\'s portfolio you operate like a television, with 47 pieces moved over from Wix.' },
+      { slug: 'sam-shoyer', text: 'A musician\'s site with a six-layer loop station visitors play in the browser.' },
     ],
   },
   {
@@ -520,6 +521,25 @@ export const caseStudies: CaseStudy[] = [
       { title: 'A press kit', text: 'What a booker or a writer needs, in one place.' },
     ],
     ownedBy: 'Ken Sable holds the site.',
+  },
+  {
+    slug: 'sam-shoyer',
+    project: 'Sam Shoyer',
+    kind: 'Live-loop performer and music teacher · artist site',
+    headline: 'A musician\'s site with a loop station you play in the browser.',
+    job: 'Sam Shoyer is a multi-instrumentalist, live-loop performer and music teacher in Silver Plume, Colorado. His show is one player stacking six instruments live, so Syntra built a site that lets a booker do the same thing on the page.',
+    built: [
+      { title: 'The loop station', text: 'Six pads, one per instrument. Tap them to stack the layers into a groove, or hit Stack all. Every sound is synthesized live in the browser.' },
+      { title: 'Shows that retire themselves', text: 'Each date drops off the upcoming list once it has passed. Nobody edits the page after a gig.' },
+      { title: 'Four sets to book', text: 'Full Live Set, Jazz Standards, Acoustic and a DJ Style Dance Set, each listed with the instruments on stage.' },
+      { title: 'A lessons page', text: 'The eight subjects he teaches, from saxophone to music production, with his solo and group rates.' },
+    ],
+    mechanismTitle: 'One file holds the content',
+    mechanism: [
+      'Shows, sets, lessons and credits live in a single content file.',
+      'Change a line there and the page follows.',
+    ],
+    ownedBy: 'Sam Shoyer holds the site.',
   },
 ]
 

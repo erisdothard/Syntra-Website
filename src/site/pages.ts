@@ -80,7 +80,7 @@ export const pages: PageMeta[] = [
   {
     path: '/work',
     key: 'work',
-    title: 'Shipped work: ten systems, apps and sites | Syntra AI',
+    title: 'Shipped work: eleven systems, apps and sites | Syntra AI',
     description:
       'Systems Syntra AI has built and put into production: a distributor site with configurator, CRM and lead agents; a carrier site with a customer portal; a multi-role freight dispatch platform.',
   },
@@ -163,6 +163,14 @@ export const pages: PageMeta[] = [
     title: 'Ken Sable: an artist site built as a home-video disc menu | Syntra AI',
     description:
       'The site Syntra AI built for Nashville producer and DJ Ken Sable: a disc menu for navigation, a radio player and a press kit.',
+  },
+  {
+    path: '/work/sam-shoyer',
+    key: 'case',
+    slug: 'sam-shoyer',
+    title: 'Sam Shoyer: a musician\'s site with a playable loop station | Syntra AI',
+    description:
+      'The site Syntra AI built for Colorado live-loop performer and music teacher Sam Shoyer: a six-layer loop station in the browser, shows, four bookable sets and lessons.',
   },
 ]
 

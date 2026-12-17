@@ -34,6 +34,7 @@ For businesses that have outgrown off-the-shelf tools.
 - [UBM Group](https://www.syntraai.tech/work/ubm-group): marketing site for a healthcare integration consultancy
 - [Eazl](https://www.syntraai.tech/work/eazl): juried local-art marketplace, mobile app with a web version
 - [Ken Sable](https://www.syntraai.tech/work/ken-sable): artist site built as a home-video disc menu
+- [Sam Shoyer](https://www.syntraai.tech/work/sam-shoyer): musician's site with a six-layer loop station played in the browser, shows, sets and lessons
 - [DispatchRelay](https://www.syntraai.tech/work/dispatchrelay): Syntra's own freight dispatch platform for carriers, brokers, shippers and drivers
 
 ## Contact
