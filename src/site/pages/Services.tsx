@@ -1,6 +1,6 @@
 import { services } from '../../data/portfolio'
 import { OfferGrid } from '../../components/OfferGrid'
-import { serviceDetails, servicesPage, start } from '../content'
+import { faqs, serviceDetails, servicesPage, start } from '../content'
 import { Band, ClosingBand, PageHero, PointList } from '../SiteLayout'
 import { useBlueprint } from '../useBlueprint'
 
@@ -60,6 +60,19 @@ export function Services() {
           </a>
         </div>
       </section>
+
+      <Band n="06" title="Questions buyers ask" id="questions">
+        <dl className="flex flex-col divide-y divide-border border-t border-border">
+          {faqs.map((f) => (
+            <div key={f.q} className="py-7">
+              <dt className="display text-text text-base md:text-lg" style={{ lineHeight: 1.2 }}>
+                {f.q}
+              </dt>
+              <dd className="mt-3 max-w-3xl text-text-secondary leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </Band>
 
       <ClosingBand text={start.closing} place="services-closing" />
     </>

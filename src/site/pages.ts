@@ -6,7 +6,7 @@
 
 export const SITE_ORIGIN = 'https://www.syntraai.tech'
 
-export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government' | 'service'
+export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government' | 'service' | 'about'
 
 export interface PageMeta {
   path: string
@@ -45,6 +45,13 @@ export const pages: PageMeta[] = [
     title: 'Websites, business software and AI on the routine work | Syntra AI',
     description:
       'What Syntra AI builds: the website your customers see, the software your team runs on, and AI agents that take the routine work. Priced per job, fully owned by you.',
+  },
+  {
+    path: '/about',
+    key: 'about',
+    title: 'About Syntra AI: a Nashville software consultancy | Syntra AI',
+    description:
+      'Syntra AI is a software consultancy in Nashville, Tennessee: custom websites, business software and AI agents, with a track record in enterprise finance and bank card-issuance systems.',
   },
   {
     path: '/services/websites',

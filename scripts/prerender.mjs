@@ -60,7 +60,7 @@ try {
   const rendered = renderAll()
   for (const page of rendered) {
     const html = template
-      .replace(HEAD_BLOCK, () => headFor(page, ogImage))
+      .replace(HEAD_BLOCK, () => headFor(page, page.ogImage ?? ogImage))
       .replace(ROOT_MARKER, () => `<div id="root">${page.html}</div>`)
     const file = join(dist, page.path, 'index.html')
     await mkdir(dirname(file), { recursive: true })

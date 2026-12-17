@@ -2,6 +2,7 @@ import { DemoRequestProvider } from '../components/demo-request/DemoRequestProvi
 import { findCaseStudy, findServiceDetail } from './content'
 import type { PageMeta } from './pages'
 import { SiteLayout } from './SiteLayout'
+import { About } from './pages/About'
 import { Blueprint } from './pages/Blueprint'
 import { Government } from './pages/Government'
 import { ServiceDetail } from './pages/ServiceDetail'
@@ -15,6 +16,8 @@ function PageBody({ page }: { page: PageMeta }) {
       return <Start />
     case 'blueprint':
       return <Blueprint />
+    case 'about':
+      return <About />
     case 'government':
       return <Government />
     case 'services':

@@ -1,7 +1,7 @@
 import { shotSrc } from '../../lib/shots'
 import { projects, testimonials } from '../../data/portfolio'
 import { TestimonialQuote } from '../../components/Testimonials'
-import { caseStudies, start, workPage } from '../content'
+import { caseStudies, servicesFor, start, workPage } from '../content'
 import type { CaseStudy as CaseStudyContent } from '../content'
 import { Band, ClosingBand, PageHero, PointList } from '../SiteLayout'
 
@@ -69,6 +69,7 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
   const project = projects.find((p) => p.title === study.project)
   const others = caseStudies.filter((c) => c.slug !== study.slug)
   const quote = testimonials.find((t) => t.slug === study.slug)
+  const related = servicesFor(study.slug)
   return (
     <>
       <PageHero eyebrow={study.kind} headline={study.headline} lead={study.job}>
@@ -120,6 +121,19 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
         {project && <p className="hud leading-loose max-w-3xl">{project.stack}</p>}
         <p className="mt-6 text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl">{study.ownedBy}</p>
       </Band>
+
+      {related.length > 0 && (
+        <section className="px-6 md:px-12 lg:px-16 border-t border-border">
+          <div className="max-w-[1400px] mx-auto py-10 flex flex-wrap items-baseline gap-x-10 gap-y-4">
+            <p className="hud">The services behind this build</p>
+            {related.map((d) => (
+              <a key={d.slug} className="btn-ghost offer-link" href={`/services/${d.slug}`}>
+                {d.eyebrow.split(' · ')[0]} <span aria-hidden>→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <Band n={study.mechanism ? '04' : '03'} title="More shipped work">
         <ul className="flex flex-col divide-y divide-border border-t border-border">

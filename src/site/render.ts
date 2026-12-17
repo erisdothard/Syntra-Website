@@ -1,7 +1,8 @@
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { offers } from '../data/portfolio'
-import { findServiceDetail } from './content'
+import { shotSrc } from '../lib/shots'
+import { faqs, findCaseStudy, findServiceDetail } from './content'
 import { SITE_ORIGIN, pages } from './pages'
 import type { PageMeta } from './pages'
 import { SiteApp } from './SiteApp'
@@ -16,6 +17,8 @@ export interface RenderedPage {
   url: string
   html: string
   jsonLd: object[]
+  /** Absolute URL of the link-preview image, when the page has its own. */
+  ogImage?: string
 }
 
 const ORGANIZATION = {
@@ -56,7 +59,29 @@ function plainAmount(price: string): string | null {
   return match ? match[1].replace(/,/g, '') : null
 }
 
+/** Where a page sits: Home, then its section, then the page itself. */
+function breadcrumbFor(page: PageMeta): object {
+  const trail: { name: string; path: string }[] = [{ name: 'Home', path: '/' }]
+  if (page.key === 'service') trail.push({ name: 'Services', path: '/services' })
+  if (page.key === 'case') trail.push({ name: 'Shipped work', path: '/work' })
+  trail.push({ name: page.title.split(' | ')[0].split(':')[0], path: page.path })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((step, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: step.name,
+      item: `${SITE_ORIGIN}${step.path}`,
+    })),
+  }
+}
+
 function jsonLdFor(page: PageMeta): object[] {
+  return [...entitiesFor(page), breadcrumbFor(page)]
+}
+
+function entitiesFor(page: PageMeta): object[] {
   const webPage = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -82,6 +107,37 @@ function jsonLdFor(page: PageMeta): object[] {
       },
     ]
   }
+  if (page.key === 'about') return [ORGANIZATION, { ...webPage, '@type': 'AboutPage', about: { '@id': `${SITE_ORIGIN}/#organization` } }]
+  if (page.key === 'services') {
+    const faqPage = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+    return [ORGANIZATION, webPage, faqPage]
+  }
+  if (page.key === 'case') {
+    const study = findCaseStudy(page.slug)
+    if (!study) return [ORGANIZATION, webPage]
+    return [
+      ORGANIZATION,
+      webPage,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: study.project,
+        headline: study.headline,
+        description: page.description,
+        url: `${SITE_ORIGIN}${page.path}`,
+        image: `${SITE_ORIGIN}${shotSrc(study.slug)}`,
+        creator: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+    ]
+  }
   if (page.key !== 'blueprint') return [ORGANIZATION, webPage]
   const amount = plainAmount(offers[0].price)
   const service = {
@@ -103,6 +159,7 @@ export function renderAll(): RenderedPage[] {
     url: `${SITE_ORIGIN}${page.path}`,
     html: renderToString(createElement(SiteApp, { page })),
     jsonLd: jsonLdFor(page),
+    ...(page.key === 'case' && page.slug ? { ogImage: `${SITE_ORIGIN}${shotSrc(page.slug)}` } : {}),
   }))
 }
 

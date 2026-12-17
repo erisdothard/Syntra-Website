@@ -280,6 +280,58 @@ export function findServiceDetail(slug: string | undefined): ServiceDetail | und
   return serviceDetails.find((d) => d.slug === slug)
 }
 
+export const aboutPage = {
+  eyebrow: 'About Syntra AI · Nashville, Tennessee',
+  headline: 'Who builds it.',
+  lead: 'Syntra AI is a software consultancy in Nashville, Tennessee. It builds websites, the software a business runs on and AI agents on the routine work, and hands all of it over to the client who paid for it.',
+}
+
+export interface Faq {
+  q: string
+  a: string
+}
+
+/** Questions buyers ask, answered from what the rest of the site already states. */
+export const faqs: Faq[] = [
+  {
+    q: 'What does Syntra AI build?',
+    a: 'Custom websites, the software a team runs on (CRMs, client portals, internal tools and web applications with several user roles) and AI agents that take the routine work. Take one part, or the whole system built to work together.',
+  },
+  {
+    q: 'Who owns the code and the data?',
+    a: 'You do. The code sits in a repository you hold, the database is in your own account, and the domain, hosting and AI provider accounts are in your name. The system keeps running if we never speak again.',
+  },
+  {
+    q: 'How is a build priced?',
+    a: 'Per job. The first conversation is free. You then get a written plan and a price for your job, and you see both before any work starts.',
+  },
+  {
+    q: 'Can you rebuild a site that has outgrown Wix or another platform?',
+    a: 'Yes. Hyper Racer USA was rebuilt from Wix into a site with a pricing configurator, live inventory and a CRM the client edits the site from. The CVZ-TV portfolio moved 47 pieces over from Wix.',
+  },
+  {
+    q: 'Does the AI act on its own?',
+    a: 'AI agents work inside your own system: sorting inquiries, researching leads, reading documents and drafting replies. Every action is logged with its cost, and a person approves wherever it matters.',
+  },
+  {
+    q: 'Will it connect to the tools we already use?',
+    a: 'Yes. Builds connect to the accounting, payment and email tools you already use. Shipped integrations include Stripe, Outlook and Gmail inbox sync, Google Calendar, Mapbox and HL7 to FHIR healthcare messaging.',
+  },
+  {
+    q: 'What happens after handover?',
+    a: 'The system goes live on your domain and in your accounts, with your team shown how to run it. A care plan for changes, new features and agent tuning is optional. Whether you take it or not, the system stays yours.',
+  },
+  {
+    q: 'Where is Syntra AI based?',
+    a: 'Nashville, Tennessee. Syntra AI builds for businesses and public offices in Tennessee and across the United States.',
+  },
+]
+
+/** The service pages a case study is proof for, from `serviceDetails`. */
+export function servicesFor(slug: string): ServiceDetail[] {
+  return serviceDetails.filter((d) => d.proof.some((item) => item.slug === slug))
+}
+
 export const workPage = {
   eyebrow: 'Shipped work',
   headline: 'Systems in production, with the link to prove it.',
