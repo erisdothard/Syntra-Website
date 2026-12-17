@@ -34,6 +34,8 @@ const ORGANIZATION = {
     'Software consultancy in Nashville, Tennessee, at syntraai.tech: custom websites, business software and AI agents.',
   logo: `${SITE_ORIGIN}/favicon.svg`,
   image: `${SITE_ORIGIN}/img/og-v1.jpg`,
+  hasMap: 'https://maps.google.com/?cid=7818603982056271830',
+  sameAs: ['https://maps.google.com/?cid=7818603982056271830'],
   address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', addressCountry: 'US' },
   areaServed: [
     { '@type': 'City', name: 'Nashville' },
