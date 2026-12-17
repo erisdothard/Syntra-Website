@@ -39,14 +39,22 @@ function headFor(page, ogImage) {
 
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'warn' })
 try {
-  const { renderAll, renderHome, SITE_ORIGIN } = await vite.ssrLoadModule('/src/site/render.ts')
+  const { renderAll, renderHome, ORGANIZATION, SITE_ORIGIN } = await vite.ssrLoadModule('/src/site/render.ts')
   const template = await readFile(join(dist, 'index.html'), 'utf8')
   if (!template.includes(ROOT_MARKER)) throw new Error(`prerender: ${ROOT_MARKER} not found in dist/index.html`)
   if (!HEAD_BLOCK.test(template)) throw new Error('prerender: <!--page-head--> block not found in dist/index.html')
 
   // The home page: same head, with its markup in place. The browser renders over it
   // (src/main.tsx uses createRoot there), so this is what a crawler or a preview reads.
-  await writeFile(join(dist, 'index.html'), template.replace(ROOT_MARKER, () => `<div id="root">${renderHome()}</div>`))
+  const HOME_JSON_LD = /<script type="application\/ld\+json">[\s\S]*?<\/script>/
+  if (!HOME_JSON_LD.test(template)) throw new Error('prerender: home JSON-LD not found in dist/index.html')
+  await writeFile(
+    join(dist, 'index.html'),
+    template
+      // One source for the business record: the same object every other page carries.
+      .replace(HOME_JSON_LD, () => `<script type="application/ld+json">${safeJson(ORGANIZATION)}</script>`)
+      .replace(ROOT_MARKER, () => `<div id="root">${renderHome()}</div>`),
+  )
 
   const ogImage = `${SITE_ORIGIN}/img/og-v1.jpg`
   const rendered = renderAll()

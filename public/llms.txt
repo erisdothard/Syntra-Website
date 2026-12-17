@@ -1,20 +1,27 @@
 # Syntra AI
 
-> Syntra AI is a software consultancy in Nashville, TN. It builds the site customers see, the CRM the team works in and the AI agents inside it, as one system the client owns outright: the code, the database and the accounts.
+> Syntra AI is a software consultancy in Nashville, Tennessee (www.syntraai.tech). It builds custom websites, the business software a team runs on (CRMs, portals, internal tools, multi-role web applications) and AI agents on the routine work, as one system the client owns outright: the code, the database and the accounts.
 
 For businesses that have outgrown off-the-shelf tools.
 
-## Offers
+## How a build works
 
-- Build Blueprint, $1,500, credited to the build: a written scope and a fixed price for the build.
-- The build, from $10,000. A full system (site, CRM and agents) starts at $30,000. Fixed price, set by the Blueprint.
-- Care plan, from $500 a month, optional after handover: changes, new features, monitoring and agent tuning.
+- First conversation: free. Syntra maps what the system has to do, who uses it and what it connects to, then sends a written plan and a price for that job.
+- The build: priced per job, with the plan and the price agreed before work starts. It goes live on the client's domain and in the client's accounts.
+- Care plan: optional, monthly, after handover. Changes, new features, monitoring and agent tuning.
+
+## Services
+
+- [Custom websites](https://www.syntraai.tech/services/websites): pricing configurators, booking, client portals, payments and an admin panel the client edits the live site from
+- [Custom business software](https://www.syntraai.tech/services/business-software): CRMs, internal tools and multi-role web applications, connected to the tools a business already uses
+- [AI automation and AI agents](https://www.syntraai.tech/services/ai-automation): agents that research leads, read documents and draft replies, logged with their cost and approved by a person
+- [All services](https://www.syntraai.tech/services)
+- [Public agencies](https://www.syntraai.tech/government): websites, portals, internal tools and supervised AI assistance for public offices, with working demos
 
 ## Pages
 
-- [Start](https://www.syntraai.tech/start): who it is for, what gets built, prices
-- [Build Blueprint](https://www.syntraai.tech/blueprint): what the Blueprint covers and what the client receives
-- [Services](https://www.syntraai.tech/services): sites and portals, CRMs and admin panels, agents inside the CRM
+- [Start](https://www.syntraai.tech/start): who it is for and what gets built
+- [How a build works](https://www.syntraai.tech/blueprint): the free first conversation, the written plan and price, the build and the handover
 - [Shipped work](https://www.syntraai.tech/work): systems in production
 - [Hyper Racer USA](https://www.syntraai.tech/work/hyper-racer): Wix to Next.js rebuild with pricing configurator, 19-section CRM and an agent pipeline on every lead
 - [3 Aces Trucking](https://www.syntraai.tech/work/3-aces-trucking): carrier site with office, driver and broker web apps, load tracking and document uploads

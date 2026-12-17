@@ -2,6 +2,36 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/pricing",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/custom-llm-agents",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/voice-agents",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/start",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/start",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

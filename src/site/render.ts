@@ -27,9 +27,28 @@ const ORGANIZATION = {
   email: 'erisdothard@syntraai.tech',
   description:
     'Syntra AI builds websites and the software businesses run on, with AI on the routine work, as one system the client owns.',
+  disambiguatingDescription:
+    'Software consultancy in Nashville, Tennessee, at syntraai.tech: custom websites, business software and AI agents.',
+  logo: `${SITE_ORIGIN}/favicon.svg`,
+  image: `${SITE_ORIGIN}/img/og-v1.jpg`,
   address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', addressCountry: 'US' },
-  areaServed: 'US',
+  areaServed: [
+    { '@type': 'City', name: 'Nashville' },
+    { '@type': 'State', name: 'Tennessee' },
+    { '@type': 'Country', name: 'United States' },
+  ],
+  knowsAbout: [
+    'Custom website development',
+    'Custom business software',
+    'CRM development',
+    'Web application development',
+    'AI agents',
+    'AI automation',
+    'Systems integration',
+  ],
 }
+
+export { ORGANIZATION }
 
 /** "$1,500" -> "1500". Only used for offers whose price is a single figure. */
 function plainAmount(price: string): string | null {
