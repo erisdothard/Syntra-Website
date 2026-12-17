@@ -28,8 +28,8 @@ export function Hero() {
       <div className="relative w-full px-6 md:px-12 lg:px-16 pointer-events-none">
         <div className="max-w-[1400px] mx-auto">
           <p
-            className="mono-label fade-up mb-6 text-text"
-            style={{ '--d': '80ms', textShadow: '0 1px 2px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.85)' } as React.CSSProperties}
+            className="hero-copy mono-label fade-up mb-6"
+            style={{ '--d': '80ms', color: 'rgba(237, 237, 240, 0.94)', fontWeight: 500 } as React.CSSProperties}
           >
             Custom software, websites and AI automation · Nashville
           </p>
@@ -51,8 +51,8 @@ export function Hero() {
             </span>
           </h1>
           <p
-            className="fade-up mt-8 md:mt-10 max-w-xl text-base md:text-lg text-text leading-relaxed text-balance max-md:-mx-3 max-md:px-3 max-md:py-2.5 max-md:rounded-md max-md:bg-[rgba(7,8,12,0.62)]"
-            style={{ '--d': '600ms', textShadow: '0 1px 2px rgba(0,0,0,0.9), 0 2px 18px rgba(0,0,0,0.85)' } as React.CSSProperties}
+            className="hero-copy fade-up mt-8 md:mt-10 max-w-xl text-base md:text-lg text-text leading-relaxed text-balance"
+            style={{ '--d': '600ms' } as React.CSSProperties}
           >
             For businesses that have outgrown off-the-shelf tools: your website and the
             software your business runs on, built around how you work.
