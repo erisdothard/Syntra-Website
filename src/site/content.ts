@@ -284,6 +284,7 @@ export const aboutPage = {
   eyebrow: 'About Syntra AI · Nashville, Tennessee',
   headline: 'Who builds it.',
   lead: 'Syntra AI is a software consultancy in Nashville, Tennessee. It builds websites, the software a business runs on and AI agents on the routine work, and hands all of it over to the client who paid for it.',
+  trackRecord: 'Syntra AI\'s own builds, and the enterprise engineering background behind them.',
 }
 
 export interface Faq {
@@ -323,7 +324,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Where is Syntra AI based?',
-    a: 'Nashville, Tennessee. Syntra AI builds for businesses and public offices in Tennessee and across the United States.',
+    a: 'Nashville, Tennessee. Syntra AI works with clients across the United States.',
   },
 ]
 

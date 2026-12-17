@@ -19,7 +19,10 @@ export function About() {
       </PageHero>
 
       <Band n="01" title="Track record" wide>
-        <p className="hud leading-loose">{backgroundOrgs.join(' · ')}</p>
+        <div>
+          <p className="max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed">{aboutPage.trackRecord}</p>
+          <p className="hud leading-loose mt-5">{backgroundOrgs.join(' · ')}</p>
+        </div>
         <div className="flex flex-col divide-y divide-border border-t border-border">
           {experience.map((item) => (
             <article key={item.org} className="py-10 grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] gap-x-16 gap-y-5">

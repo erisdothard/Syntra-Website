@@ -64,7 +64,9 @@ function breadcrumbFor(page: PageMeta): object {
   const trail: { name: string; path: string }[] = [{ name: 'Home', path: '/' }]
   if (page.key === 'service') trail.push({ name: 'Services', path: '/services' })
   if (page.key === 'case') trail.push({ name: 'Shipped work', path: '/work' })
-  trail.push({ name: page.title.split(' | ')[0].split(':')[0], path: page.path })
+  const SHORT: Partial<Record<PageMeta['key'], string>> = { services: 'Services', work: 'Shipped work', start: 'Start', blueprint: 'How a build works', government: 'Public agencies', about: 'About' }
+  const service = page.key === 'service' ? findServiceDetail(page.slug) : undefined
+  trail.push({ name: service ? service.eyebrow.split(' · ')[0] : (SHORT[page.key] ?? page.title.split(' | ')[0].split(':')[0]), path: page.path })
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
