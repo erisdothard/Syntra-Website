@@ -32,7 +32,7 @@ const ORGANIZATION = {
     'Syntra AI builds websites and the software businesses run on, with AI on the routine work, as one system the client owns.',
   disambiguatingDescription:
     'Software consultancy in Nashville, Tennessee, at syntraai.tech: custom websites, business software and AI agents.',
-  logo: `${SITE_ORIGIN}/img/logo-rocket-v1.jpg`,
+  logo: `${SITE_ORIGIN}/img/logo-wordmark-v2.png`,
   image: `${SITE_ORIGIN}/img/og-v1.jpg`,
   hasMap: 'https://maps.google.com/?cid=7818603982056271830',
   sameAs: ['https://maps.google.com/?cid=7818603982056271830'],
