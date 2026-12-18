@@ -6,12 +6,12 @@
 
 export const SITE_ORIGIN = 'https://www.syntraai.tech'
 
-export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government' | 'service' | 'about'
+export type PageKey = 'start' | 'blueprint' | 'services' | 'work' | 'case' | 'government' | 'service' | 'about' | 'guides' | 'guide'
 
 export interface PageMeta {
   path: string
   key: PageKey
-  /** Case-study slug for key === 'case'; service slug for key === 'service'. */
+  /** Case-study slug for key === 'case'; service slug for key === 'service'; guide slug for key === 'guide'. */
   slug?: string
   title: string
   description: string
@@ -171,6 +171,37 @@ export const pages: PageMeta[] = [
     title: 'Sam Shoyer: a musician\'s site with a playable loop station | Syntra AI',
     description:
       'The site Syntra AI built for Colorado live-loop performer and music teacher Sam Shoyer: a six-layer loop station in the browser, shows, four bookable sets and lessons.',
+  },
+  {
+    path: '/guides',
+    key: 'guides',
+    title: 'Guides: websites, CRMs and AI agents, answered from live builds | Syntra AI',
+    description:
+      'Guides from Syntra AI in Nashville: moving off Wix, custom CRM or off-the-shelf, and keeping AI agents supervised. Each one is answered from builds that are live.',
+  },
+  {
+    path: '/guides/wix-to-custom-website',
+    key: 'guide',
+    slug: 'wix-to-custom-website',
+    title: 'Moving a business off Wix: what a custom rebuild changes | Syntra AI',
+    description:
+      'When a business has outgrown Wix, what a custom rebuild adds, what happens to the old content and who owns the result, from two rebuilds Syntra AI shipped.',
+  },
+  {
+    path: '/guides/custom-crm-vs-off-the-shelf',
+    key: 'guide',
+    slug: 'custom-crm-vs-off-the-shelf',
+    title: 'Custom CRM or off-the-shelf: how to decide | Syntra AI',
+    description:
+      'When to buy a CRM and when to build one, with two custom CRMs Syntra AI built: one that edits the live website, one with a synced inbox and agents.',
+  },
+  {
+    path: '/guides/supervising-ai-agents',
+    key: 'guide',
+    slug: 'supervising-ai-agents',
+    title: 'How to keep AI agents supervised in a business | Syntra AI',
+    description:
+      'The controls that keep AI agents in check: dry runs, an eval harness, itemised cost, human approval, send caps and a halt switch, from two systems Syntra AI built.',
   },
 ]
 

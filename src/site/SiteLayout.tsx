@@ -76,6 +76,7 @@ export function SiteLayout({ path, children }: { path: string; children: ReactNo
                 {n.label}
               </a>
             ))}
+            <a className="btn-ghost py-3" href="/guides">Guides</a>
             <a className="btn-ghost py-3" href="/about">About</a>
             <a className="btn-ghost py-3" href="/government">Public sector</a>
             <a className="btn-ghost py-3" href="mailto:erisdothard@syntraai.tech">erisdothard@syntraai.tech</a>

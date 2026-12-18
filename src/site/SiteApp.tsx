@@ -1,10 +1,12 @@
 import { DemoRequestProvider } from '../components/demo-request/DemoRequestProvider'
 import { findCaseStudy, findServiceDetail } from './content'
+import { findGuide } from './guides'
 import type { PageMeta } from './pages'
 import { SiteLayout } from './SiteLayout'
 import { About } from './pages/About'
 import { Blueprint } from './pages/Blueprint'
 import { Government } from './pages/Government'
+import { Guide, Guides } from './pages/Guides'
 import { ServiceDetail } from './pages/ServiceDetail'
 import { Services } from './pages/Services'
 import { Start } from './pages/Start'
@@ -24,6 +26,13 @@ function PageBody({ page }: { page: PageMeta }) {
       return <Services />
     case 'work':
       return <Work />
+    case 'guides':
+      return <Guides />
+    case 'guide': {
+      const guide = findGuide(page.slug)
+      if (!guide) throw new Error(`No guide for slug "${page.slug}"`)
+      return <Guide guide={guide} />
+    }
     case 'service': {
       const detail = findServiceDetail(page.slug)
       if (!detail) throw new Error(`No service page for slug "${page.slug}"`)

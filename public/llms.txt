@@ -18,6 +18,12 @@ For businesses that have outgrown off-the-shelf tools.
 - [All services](https://www.syntraai.tech/services)
 - [Public agencies](https://www.syntraai.tech/government): websites, portals, internal tools and supervised AI assistance for public offices, with working demos
 
+## Guides
+
+- [Moving a business off Wix](https://www.syntraai.tech/guides/wix-to-custom-website): when a business has outgrown a site builder and what a custom rebuild changes
+- [Custom CRM or off-the-shelf](https://www.syntraai.tech/guides/custom-crm-vs-off-the-shelf): when to buy a CRM and when to build one
+- [Keeping AI agents supervised](https://www.syntraai.tech/guides/supervising-ai-agents): dry runs, an eval harness, itemised cost, human approval, send caps and a halt switch
+
 ## Pages
 
 - [Start](https://www.syntraai.tech/start): who it is for and what gets built

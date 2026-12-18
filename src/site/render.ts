@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { offers } from '../data/portfolio'
 import { shotSrc } from '../lib/shots'
 import { faqs, findCaseStudy, findServiceDetail } from './content'
+import { findGuide } from './guides'
 import { SITE_ORIGIN, pages } from './pages'
 import type { PageMeta } from './pages'
 import { SiteApp } from './SiteApp'
@@ -66,7 +67,8 @@ function breadcrumbFor(page: PageMeta): object {
   const trail: { name: string; path: string }[] = [{ name: 'Home', path: '/' }]
   if (page.key === 'service') trail.push({ name: 'Services', path: '/services' })
   if (page.key === 'case') trail.push({ name: 'Shipped work', path: '/work' })
-  const SHORT: Partial<Record<PageMeta['key'], string>> = { services: 'Services', work: 'Shipped work', start: 'Start', blueprint: 'How a build works', government: 'Public agencies', about: 'About' }
+  if (page.key === 'guide') trail.push({ name: 'Guides', path: '/guides' })
+  const SHORT: Partial<Record<PageMeta['key'], string>> = { services: 'Services', work: 'Shipped work', start: 'Start', blueprint: 'How a build works', government: 'Public agencies', about: 'About', guides: 'Guides' }
   const service = page.key === 'service' ? findServiceDetail(page.slug) : undefined
   trail.push({ name: service ? service.eyebrow.split(' · ')[0] : (SHORT[page.key] ?? page.title.split(' | ')[0].split(':')[0]), path: page.path })
   return {
@@ -108,6 +110,37 @@ function entitiesFor(page: PageMeta): object[] {
         url: `${SITE_ORIGIN}${page.path}`,
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
         areaServed: 'US',
+      },
+    ]
+  }
+  if (page.key === 'guide') {
+    const guide = findGuide(page.slug)
+    if (!guide) return [ORGANIZATION, webPage]
+    return [
+      ORGANIZATION,
+      webPage,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: guide.headline,
+        description: page.description,
+        abstract: guide.answer,
+        url: `${SITE_ORIGIN}${page.path}`,
+        mainEntityOfPage: `${SITE_ORIGIN}${page.path}`,
+        image: `${SITE_ORIGIN}/img/og-v1.jpg`,
+        datePublished: guide.published,
+        dateModified: guide.published,
+        author: { '@id': `${SITE_ORIGIN}/#organization` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.sections.map((s) => ({
+          '@type': 'Question',
+          name: s.q,
+          acceptedAnswer: { '@type': 'Answer', text: [...s.paras, ...(s.points ?? [])].join(' ') },
+        })),
       },
     ]
   }
