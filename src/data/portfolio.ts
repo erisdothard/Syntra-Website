@@ -178,7 +178,7 @@ export const projects: Project[] = [
     featured: false,
     description:
       'A site for Colorado multi-instrumentalist and live-loop performer Sam Shoyer, with a six-layer loop station you play in the browser, his shows, his four sets and a lessons page.',
-    live: 'https://sam-shoyer.vercel.app',
+    live: 'https://samshoyermusic.com',
   },
 ]
 
